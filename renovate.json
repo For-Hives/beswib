@@ -1,7 +1,14 @@
 {
 	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
-	"extends": ["config:recommended"],
+	"extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
 	"minimumReleaseAge": "3 days",
+	"internalChecksFilter": "strict",
+	"prConcurrentLimit": 30,
+	"vulnerabilityAlerts": {
+		"enabled": true,
+		"minimumReleaseAge": null
+	},
+	"osvVulnerabilityAlerts": true,
 	"packageRules": [
 		{
 			"matchUpdateTypes": ["minor", "patch"],
@@ -29,6 +36,11 @@
 		{
 			"description": "c15t decides whether Google Analytics may load (consent banner, offline mode) and CI only sees part of it: an update is proposed and checked in a browser, never merged automatically",
 			"matchPackageNames": ["@c15t/nextjs"],
+			"automerge": false
+		},
+		{
+			"description": "A major is read by a person before it is merged, whatever the rules above say. Keep this rule last: the last rule that matches wins",
+			"matchUpdateTypes": ["major"],
 			"automerge": false
 		}
 	]
