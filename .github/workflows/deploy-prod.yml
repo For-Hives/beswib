@@ -1,4 +1,8 @@
-name: Build and Deploy on prod
+# A version tag writes its number in package.json and pushes that commit to main. Nothing here
+# deploys: Coolify builds and deploys every push to main by itself (webhook of its GitHub App),
+# the version commit included, which is how the new number (footer, analytics tag) reaches
+# production. The file keeps its name so that the history of the runs stays in one place.
+name: Version commit on release
 
 on:
   push:
@@ -6,19 +10,21 @@ on:
       - 'v*.*.*'
 
 jobs:
-  build-and-push:
+  version-commit:
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
-    # The version commit reaches main with the token of the job, which actions/checkout leaves in
-    # the git configuration (the pushes are signed github-actions[bot]): the job needs to write
-    # the contents, and nothing else.
+    # The version commit reaches main with the token of the job (the pushes are signed
+    # github-actions[bot]): the job needs to write the contents, and nothing else.
     permissions:
       contents: write
 
     steps:
+      # The token of the job is not left in the git configuration: only the push step receives it.
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Get the version from the tag
         id: get_tag_version
@@ -37,16 +43,10 @@ jobs:
 
       # No force: if main moved after the tag was cut (Renovate merges on its own), the push is
       # refused and the release stops here, instead of erasing those commits from main.
+      # A push made with the token of the job starts no workflow run (neither this one nor the
+      # checks on main), so nothing loops; Coolify still receives it and deploys the commit.
       - name: Push changes
         uses: ad-m/github-push-action@881a6320fdb16eb5318c5054f31c218aec2b324c # v1.3.0
         with:
-          github_token: ${{ secrets.GH_TOKEN }}
+          github_token: ${{ github.token }}
           branch: main
-      # Coolify 4.3+ only accepts POST on its deploy endpoint (a GET gets a 405).
-      # --fail-with-body: a refused call fails the job instead of passing unseen.
-      - name: Deploy to Coolify
-        env:
-          COOLIFY_WEBHOOK: ${{ secrets.COOLIFY_WEBHOOK }}
-          COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
-        run: |
-          curl --fail-with-body --request POST "$COOLIFY_WEBHOOK" --header "Authorization: Bearer $COOLIFY_TOKEN"
