@@ -1,10 +1,5 @@
 name: Build and Test
 
-env:
-  NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY }}
-  NEXT_PUBLIC_POCKETBASE_URL: ${{ secrets.NEXT_PUBLIC_POCKETBASE_URL }}
-  POCKETBASE_TOKEN: ${{ secrets.POCKETBASE_TOKEN }}
-
 # Pull requests, and main itself: a commit pushed straight to main that breaks
 # the checks used to stay unseen and turn every later pull request red.
 on:
@@ -16,14 +11,18 @@ on:
 jobs:
   build-test:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     permissions:
       contents: read
 
     steps:
-      - uses: actions/checkout@v7
+      # Nothing here pushes: the token of the job is not left in the git configuration.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: 'Install Node'
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24.x'
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
@@ -38,5 +37,11 @@ jobs:
         run: pnpm check
       - name: 'Run Tests'
         run: pnpm test:run
+      # Only the build reads the base (it prerenders the pages): the install, the type check,
+      # the lint and the tests run without these values, the tests stub their own.
       - name: 'Build Project'
+        env:
+          NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY }}
+          NEXT_PUBLIC_POCKETBASE_URL: ${{ secrets.NEXT_PUBLIC_POCKETBASE_URL }}
+          POCKETBASE_TOKEN: ${{ secrets.POCKETBASE_TOKEN }}
         run: pnpm build
