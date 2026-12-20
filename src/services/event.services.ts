@@ -141,7 +141,8 @@ export async function fetchEventById(
 		})
 		return record
 	} catch (error: unknown) {
-		console.error(`Error fetching event with ID "${id}":`, error)
+		// The id comes from the address: it is an argument, never part of the format string
+		console.error('Error fetching event with ID "%s":', id, error)
 		return null
 	}
 }
