@@ -21,6 +21,10 @@ const NOINDEX = /<meta name="robots" content="noindex/
 // heading (the page itself: an error in it shows the error page instead, still with a 200 status, the
 // loading screen of [locale] having started the answer). Both come from the texts of the site: update
 // them here when those texts change.
+//
+// Only pages that do nothing but read the base. /en/marketplace is left out on purpose: each render
+// withdraws the bibs of past events and unlocks the stale ones (updateExpiredBibsToWithdrawn,
+// unlockExpiredBibs), so it would write to the base with the token of the CI and the code under test.
 const h1 = text => new RegExp(String.raw`<h1[^>]*>(?:<[^>]+>|\s)*` + text)
 const pages = [
 	{ path: '/api/health', type: 'application/json', body: [/^\{"status":"ok"\}$/] },
@@ -32,7 +36,6 @@ const pages = [
 	},
 	{ path: '/fr', html: 'fr', body: [/<title>[^<]*Dossards[^<]*\| Beswib<\/title>/, h1('Un imprévu')] },
 	{ path: '/en/events', html: 'en', body: [/<title>Running Events[^<]*<\/title>/, h1('Browse Running Events')] },
-	{ path: '/en/marketplace', html: 'en', body: [/<title>[^<]*Race Bibs[^<]*<\/title>/, h1('Marketplace Beswib')] },
 	{ path: '/en/blog', html: 'en', body: [/<title>Blog[^<]*<\/title>/, h1('Blog')] },
 	{ path: '/en/faq', html: 'en', body: [/<title>FAQ[^<]*<\/title>/, h1('Everything you need to know about Beswib')] },
 	{ path: '/en/contact', html: 'en', body: [/<title>Contact[^<]*<\/title>/, h1("Let(?:&#x27;|')s talk together")] },
