@@ -9,6 +9,7 @@
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
 import { createServer } from 'node:net'
+import { resolve } from 'node:path'
 
 const STARTUP_TIMEOUT_MS = 60_000
 const REQUEST_TIMEOUT_MS = 30_000
@@ -20,7 +21,7 @@ const NOINDEX = /<meta name="robots" content="noindex/
 // heading (the page itself: an error in it shows the error page instead, still with a 200 status, the
 // loading screen of [locale] having started the answer). Both come from the texts of the site: update
 // them here when those texts change.
-const h1 = text => new RegExp(`<h1[^>]*>(?:<[^>]+>|\\s)*${text}`)
+const h1 = text => new RegExp(String.raw`<h1[^>]*>(?:<[^>]+>|\s)*` + text)
 const pages = [
 	{ path: '/api/health', type: 'application/json', body: [/^\{"status":"ok"\}$/] },
 	{ path: '/', status: 307, location: /^\/en$/ },
@@ -53,9 +54,11 @@ async function freePort() {
 const port = Number(process.env.SMOKE_PORT ?? (await freePort()))
 const base = `http://127.0.0.1:${port}`
 
-// `next start` in its own process group, so that it goes away with everything it started
-// No --hostname: production does not set one either (with 127.0.0.1 the pages hang)
-const server = spawn('node_modules/.bin/next', ['start', '--port', String(port)], {
+// `next start` in its own process group, so that it goes away with everything it started. Node and
+// the Next CLI are named by their path, nothing is looked up in PATH. No --hostname: production does
+// not set one either (with 127.0.0.1 the pages hang).
+const nextCli = resolve('node_modules/next/dist/bin/next')
+const server = spawn(process.execPath, [nextCli, 'start', '--port', String(port)], {
 	env: { ...process.env, NODE_ENV: 'production', PORT: String(port) },
 	stdio: ['ignore', 'pipe', 'pipe'],
 	detached: true,
@@ -114,30 +117,37 @@ async function waitUntilUp() {
 	throw new Error(`no answer from ${base}/api/health after ${STARTUP_TIMEOUT_MS / 1000} s`)
 }
 
+function checkRedirect(page, response) {
+	const location = response.headers.get('location') ?? ''
+	const path = location.startsWith('http') ? new URL(location).pathname : location
+	if (!page.location.test(path)) fail(page.path, `redirects to "${location}"`)
+}
+
+function checkHtml(page, type, body) {
+	const lang = `<html lang="${page.html}"`
+	if (!type.includes('text/html')) fail(page.path, `content-type "${type}", expected HTML`)
+	if (!body.includes(lang)) fail(page.path, `no ${lang}>`)
+	if (NOINDEX.test(body)) fail(page.path, 'answered with the 404 page (noindex)')
+}
+
 async function check(page) {
+	const failedBefore = failures.length
 	const response = await get(page.path)
 	const expected = page.status ?? 200
 	const body = await response.text()
-	if (response.status !== expected) {
+	if (response.status === expected) {
+		const type = response.headers.get('content-type') ?? ''
+		if (page.location) checkRedirect(page, response)
+		if (page.type && !type.includes(page.type)) fail(page.path, `content-type "${type}"`)
+		if (page.html) checkHtml(page, type, body)
+		for (const pattern of page.body ?? []) {
+			if (!pattern.test(body)) fail(page.path, `content does not match ${pattern}`)
+		}
+	} else {
 		fail(page.path, `status ${response.status}, expected ${expected}`)
-		return
 	}
-	if (page.location) {
-		const location = response.headers.get('location') ?? ''
-		const path = location.startsWith('http') ? new URL(location).pathname : location
-		if (!page.location.test(path)) fail(page.path, `redirects to "${location}"`)
-	}
-	const type = response.headers.get('content-type') ?? ''
-	if (page.type && !type.includes(page.type)) fail(page.path, `content-type "${type}"`)
-	if (page.html) {
-		if (!type.includes('text/html')) fail(page.path, `content-type "${type}", expected HTML`)
-		if (!body.includes(`<html lang="${page.html}"`)) fail(page.path, `no <html lang="${page.html}">`)
-		if (NOINDEX.test(body)) fail(page.path, 'answered with the 404 page (noindex)')
-	}
-	for (const pattern of page.body ?? []) {
-		if (!pattern.test(body)) fail(page.path, `content does not match ${pattern}`)
-	}
-	console.log(`${failures.some(f => f.startsWith(`${page.path}:`)) ? '    ' : 'ok  '} ${response.status} ${page.path}`)
+	const mark = failures.length === failedBefore ? 'ok  ' : '    '
+	console.log(`${mark} ${response.status} ${page.path}`)
 }
 
 let exitCode = 0
