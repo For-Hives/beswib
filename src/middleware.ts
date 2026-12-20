@@ -152,14 +152,15 @@ export default clerkMiddleware(async (auth, request: NextRequest) => {
 export const config = {
 	matcher: [
 		// Skip Next.js internals and all static files
-		'/((?!_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest|riv|wasm)).*)',
-		// Always run for API routes
-		'/(api|trpc)(.*)',
+		// Skip the health check too: it must answer whatever the state of Clerk (src/app/api/health/route.ts)
+		'/((?!_next|api/health$|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest|riv|wasm)).*)',
+		// Always run for API routes, the health check aside
+		'/(api(?!/health$)|trpc)(.*)',
 
 		// Include only specific API routes that need auth context (not all API routes)
 		// Most webhooks don't need auth, so we exclude them from middleware processing
 		'/(api/maintenance|api/validate-private-token)(.*)',
 		// Match all other routes except Next internals, files with extensions, and webhook APIs
-		'/((?!api/webhooks|.+\\.[\\w]+$|_next).*)',
+		'/((?!api/webhooks|api/health$|.+\\.[\\w]+$|_next).*)',
 	],
 }

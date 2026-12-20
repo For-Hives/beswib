@@ -44,7 +44,15 @@ describe('middleware matcher', () => {
 		'/en/admin/event',
 		'/api/waitlist/status',
 		'/api/validate-private-token',
+		'/api/healthcheck',
+		'/api/health/more',
+		'/en/api/health',
 	])('still runs on %s', path => {
 		expect(runsOn(path)).toBe(true)
+	})
+
+	// The health check answers whatever the state of Clerk: the middleware would make it fail with it
+	it.each(['/api/health', '/api/health?probe=1'])('leaves the health check %s alone', path => {
+		expect(runsOn(path)).toBe(false)
 	})
 })
