@@ -1,6 +1,20 @@
 import { withSentryConfig } from '@sentry/nextjs/config'
 import type { NextConfig } from 'next'
 
+// Sent with every answer. No Content-Security-Policy yet: Clerk, Sentry, Umami, Google Analytics and
+// Turnstile each load scripts or frames from their own hosts, and a policy that misses one breaks the page.
+const securityHeaders = [
+	{ value: 'nosniff', key: 'X-Content-Type-Options' },
+	{ value: 'strict-origin-when-cross-origin', key: 'Referrer-Policy' },
+	// HTTPS only for a year once the site has been seen over HTTPS. The subdomains are left out: each one
+	// (api, staging...) is its own deployment, this one does not answer for them.
+	{ value: 'max-age=31536000', key: 'Strict-Transport-Security' },
+	// No page of the site is meant to be shown inside a frame of another site
+	{ value: 'DENY', key: 'X-Frame-Options' },
+	// The site uses neither the camera, the microphone nor the location: neither may a script it loads
+	{ value: 'camera=(), microphone=(), geolocation=()', key: 'Permissions-Policy' },
+]
+
 const nextConfig: NextConfig = {
 	trailingSlash: false,
 	images: {
@@ -15,26 +29,15 @@ const nextConfig: NextConfig = {
 		qualities: [75, 90, 100], // Add quality configurations
 	},
 
+	// No "X-Powered-By: Next.js" on the answers
+	poweredByHeader: false,
+
 	async headers() {
-		// Phase 1: Basic security headers
 		await Promise.resolve() // Satisfy async requirement
 		return [
 			{
 				source: '/(.*)',
-				headers: [
-					{
-						value: 'nosniff',
-						key: 'X-Content-Type-Options',
-					},
-					{
-						value: 'strict-origin-when-cross-origin',
-						key: 'Referrer-Policy',
-					},
-					{
-						value: '1; mode=block',
-						key: 'X-XSS-Protection',
-					},
-				],
+				headers: securityHeaders,
 			},
 		]
 	},
