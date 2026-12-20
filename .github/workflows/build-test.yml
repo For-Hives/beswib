@@ -37,11 +37,23 @@ jobs:
         run: pnpm check
       - name: 'Run Tests'
         run: pnpm test:run
-      # Only the build reads the base (it prerenders the pages): the install, the type check,
-      # the lint and the tests run without these values, the tests stub their own.
+      # Only the build and the smoke test read the base (the build prerenders the pages): the install,
+      # the type check, the lint and the tests run without these values, the tests stub their own.
       - name: 'Build Project'
         env:
           NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY }}
           NEXT_PUBLIC_POCKETBASE_URL: ${{ secrets.NEXT_PUBLIC_POCKETBASE_URL }}
           POCKETBASE_TOKEN: ${{ secrets.POCKETBASE_TOKEN }}
         run: pnpm build
+      # Starts the build as production does (next start) and asks for the main pages, the health
+      # check included: each must answer with its own content and the server must log no error
+      # (scripts/ci/smoke-test.mjs). Same values as the build: the events and marketplace pages read
+      # the base on each request. CLERK_SECRET_KEY is a placeholder, not a key: the middleware needs
+      # a value, and treats these requests, which carry no session, as signed out.
+      - name: 'Smoke Test'
+        env:
+          NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY }}
+          NEXT_PUBLIC_POCKETBASE_URL: ${{ secrets.NEXT_PUBLIC_POCKETBASE_URL }}
+          POCKETBASE_TOKEN: ${{ secrets.POCKETBASE_TOKEN }}
+          CLERK_SECRET_KEY: placeholder-not-a-clerk-key
+        run: node scripts/ci/smoke-test.mjs
