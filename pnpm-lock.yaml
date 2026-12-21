@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@ai-sdk/google':
-        specifier: 4.0.145
-        version: 4.0.145(zod@4.6.7)
+        specifier: 4.0.146
+        version: 4.0.146(zod@4.6.7)
       '@c15t/nextjs':
         specifier: 3.3.0
         version: 3.3.0(next@16.5.3(@opentelemetry/api@1.9.1)(@types/node@24.19.5)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.1.2)
@@ -312,8 +312,8 @@ packages:
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
 
-  '@ai-sdk/google@4.0.145':
-    resolution: {integrity: sha512-giX2xGusR8kkSM9Qx3GRQfR6gO6bEwiJo6eEx4++8/g9VtkqsrOnv2nHOOq1oRjcYvA2YX7s7SLGPxnfb0XbbQ==}
+  '@ai-sdk/google@4.0.146':
+    resolution: {integrity: sha512-h22lj7+8QzFM7HJFYUO1BzrhEWx7CPtKdbVystC/7LNEx9tEiUujo/RI3nXCvDmK+8GPewXUfedJxMcMSJgqmA==}
     engines: {node: '>=22'}
     peerDependencies:
       zod: ^3.25.76 || ^4.1.8
@@ -4813,7 +4813,7 @@ snapshots:
       '@vercel/oidc': 6.0.3
       zod: 4.6.7
 
-  '@ai-sdk/google@4.0.145(zod@4.6.7)':
+  '@ai-sdk/google@4.0.146(zod@4.6.7)':
     dependencies:
       '@ai-sdk/provider': 4.0.43
       '@ai-sdk/provider-utils': 5.0.96(zod@4.6.7)
