@@ -24,7 +24,7 @@
 		"prepare": "husky"
 	},
 	"dependencies": {
-		"@ai-sdk/google": "4.0.111",
+		"@ai-sdk/google": "4.0.145",
 		"@c15t/nextjs": "3.0.0",
 		"@clerk/localizations": "4.30.0",
 		"@clerk/nextjs": "7.15.2",
@@ -72,7 +72,7 @@
 		"@tiptap/starter-kit": "3.32.2",
 		"@types/canvas-confetti": "1.9.0",
 		"@types/luxon": "3.7.6",
-		"ai": "7.0.162",
+		"ai": "7.1.14",
 		"canvas-confetti": "1.9.4",
 		"class-variance-authority": "0.7.1",
 		"clsx": "2.1.1",
