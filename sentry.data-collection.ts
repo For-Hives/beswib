@@ -53,6 +53,9 @@ export const dataCollection: Required<Omit<DataCollection, 'frameContextLines'>>
 	urlQueryParams: { deny: [...ADDRESS_AND_IDENTITY_NAMES, ...PERSONAL_QUERY_PARAMS, 'tkn', '__clerk', 'redirect'] },
 	// Prompts and answers of the article generation (src/services/gemini.services.ts)
 	genAI: { inputs: false, outputs: false },
+	// Content of MCP requests and responses (tool arguments and results, prompts). The app runs no MCP server today;
+	// set so that one added later does not start sending them. Left unset, the SDK falls back to `genAI` above.
+	mcp: { inputs: false, outputs: false },
 	// Nothing in the app uses these today; set so that a library added later does not start sending its payloads
 	graphQL: { document: false, variables: false },
 	databaseQueryData: false,

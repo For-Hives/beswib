@@ -22,6 +22,7 @@ describe('Sentry data collection policy', () => {
 		expect(dataCollection.cookies).toBe(false)
 		expect(dataCollection.httpBodies).toEqual([])
 		expect(dataCollection.genAI).toEqual({ inputs: false, outputs: false })
+		expect(dataCollection.mcp).toEqual({ inputs: false, outputs: false })
 		expect(dataCollection.graphQL).toEqual({ document: false, variables: false })
 		expect(dataCollection.databaseQueryData).toBe(false)
 		expect(dataCollection.queues).toBe(false)
