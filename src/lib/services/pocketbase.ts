@@ -14,6 +14,10 @@ if (!pocketbaseUrl) {
 export const pb = new PocketBase(pocketbaseUrl)
 
 pb.autoCancellation(false)
+// pocketbase 0.29 clears the auth store on any 401 response by default. This client is shared by every request of
+// the server and holds the static admin token: a single 401 would leave all the following requests without it
+// until the next restart. Kept as before 0.29: the token stays.
+pb.autoClearAuthStore(false)
 
 // For server-side operations, authenticate with admin token 👑
 if (POCKETBASE_TOKEN != null && POCKETBASE_TOKEN !== '') {
