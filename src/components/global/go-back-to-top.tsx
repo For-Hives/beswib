@@ -26,22 +26,10 @@ interface GoBackToTopProps {
 	readonly className?: string
 }
 
-/**
- * A floating "go back to top" button using react-scroll-to-top library.
- * Features:
- * - Only visible after scrolling past a threshold
- * - Smooth scroll behavior
- * - Tooltip with translated text
- * - Responsive design with improved mobile experience
- * - Accessible with keyboard navigation
- * - Automatic internationalization
- */
-export function GoBackToTop({ threshold = 100, locale, className }: GoBackToTopProps) {
-	// Get translations for the current locale
-	const t = getTranslations(locale, translations)
-
-	// Custom icon component using Lucide's ArrowUp
-	const CustomIcon = () => (
+// Round button face with Lucide's ArrowUp. Declared at module level: a component defined inside GoBackToTop
+// would be a new component type on each render, and React would remount it.
+function GoBackToTopIcon({ className }: { readonly className?: string }) {
+	return (
 		<div
 			className={cn(
 				'h-11 w-11 rounded-full shadow-lg transition-all duration-300',
@@ -58,6 +46,21 @@ export function GoBackToTop({ threshold = 100, locale, className }: GoBackToTopP
 			<ArrowUp className="h-4 w-4 sm:h-5 sm:w-5" />
 		</div>
 	)
+}
+
+/**
+ * A floating "go back to top" button using react-scroll-to-top library.
+ * Features:
+ * - Only visible after scrolling past a threshold
+ * - Smooth scroll behavior
+ * - Tooltip with translated text
+ * - Responsive design with improved mobile experience
+ * - Accessible with keyboard navigation
+ * - Automatic internationalization
+ */
+export function GoBackToTop({ threshold = 100, locale, className }: GoBackToTopProps) {
+	// Get translations for the current locale
+	const t = getTranslations(locale, translations)
 
 	return (
 		<Tooltip>
@@ -66,7 +69,7 @@ export function GoBackToTop({ threshold = 100, locale, className }: GoBackToTopP
 					<ScrollToTop
 						smooth
 						top={threshold}
-						component={<CustomIcon />}
+						component={<GoBackToTopIcon className={className} />}
 						style={{
 							zIndex: 50,
 							left: '1rem',

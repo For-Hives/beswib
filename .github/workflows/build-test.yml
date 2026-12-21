@@ -21,25 +21,25 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: 'Install Node'
+      - name: "Install Node"
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '26.x'
+          node-version: "26.x"
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           version: 12.30.1
           run_install: |
             - recursive: true
               args: [--frozen-lockfile]
-      - name: 'Typescript Check'
+      - name: "Typescript Check"
         run: pnpm tsc
-      - name: 'Biome Checks'
+      - name: "Biome Checks"
         run: pnpm check
-      - name: 'Run Tests'
+      - name: "Run Tests"
         run: pnpm test:run
       # Only the build and the smoke test read the base (the build prerenders the pages): the install,
       # the type check, the lint and the tests run without these values, the tests stub their own.
-      - name: 'Build Project'
+      - name: "Build Project"
         env:
           NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY }}
           NEXT_PUBLIC_POCKETBASE_URL: ${{ secrets.NEXT_PUBLIC_POCKETBASE_URL }}
@@ -50,7 +50,7 @@ jobs:
       # (scripts/ci/smoke-test.mjs). Same values as the build: the events page reads the base on each
       # request. The marketplace is not asked for: it writes to the base on each request. CLERK_SECRET_KEY is a placeholder, not a key: the middleware needs
       # a value, and treats these requests, which carry no session, as signed out.
-      - name: 'Smoke Test'
+      - name: "Smoke Test"
         env:
           NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY }}
           NEXT_PUBLIC_POCKETBASE_URL: ${{ secrets.NEXT_PUBLIC_POCKETBASE_URL }}

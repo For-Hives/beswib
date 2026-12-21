@@ -55,9 +55,7 @@ export default function PriceDisplay({ locale, eventData, bib }: Readonly<PriceD
 			? Math.min(officialPrice, originalPrice)
 			: officialPrice > 0
 				? officialPrice
-				: originalPrice > 0
-					? originalPrice
-					: 0
+				: Math.max(originalPrice, 0)
 
 	// Check if we have a valid reference price to compare against
 	const hasValidReference = referencePrice > 0 && referencePrice !== bib.price && referencePrice > bib.price
