@@ -7,7 +7,7 @@ name: Version commit on release
 on:
   push:
     tags:
-      - 'v*.*.*'
+      - "v*.*.*"
 
 jobs:
   version-commit:

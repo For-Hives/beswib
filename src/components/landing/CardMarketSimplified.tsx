@@ -31,9 +31,7 @@ export default function CardMarketSimplified({ locale, eventData, bibSaleSimplif
 			? Math.min(officialPrice, originalPrice)
 			: officialPrice > 0
 				? officialPrice
-				: originalPrice > 0
-					? originalPrice
-					: 0
+				: Math.max(originalPrice, 0)
 
 	return (
 		<div className="w-full max-w-xs">

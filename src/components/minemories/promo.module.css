@@ -149,6 +149,7 @@
 	align-items: center;
 }
 
+/* biome-ignore lint/style/noDescendingSpecificity: base button rule kept after the shared :focus-visible outline above, which has higher specificity and wins whatever the order */
 .btn {
 	--face: var(--stone);
 	--hi: var(--stone-hi);
@@ -207,6 +208,7 @@
 	transform: scale(1.2);
 }
 
+/* biome-ignore lint/style/noDescendingSpecificity: base link rule kept after the shared :focus-visible outline above, which has higher specificity and wins whatever the order */
 .link {
 	padding: 10px 4px;
 	border: 0;

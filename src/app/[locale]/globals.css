@@ -656,6 +656,7 @@ input[type="date"] {
 	color: hsl(var(--accent-foreground)) !important;
 }
 
+/* biome-ignore lint/style/noDescendingSpecificity: dark base rule of the flag button kept after its .dark :hover state, which has higher specificity and wins on hover whatever the order */
 .dark .react-international-phone-country-selector-button {
 	color: hsl(var(--foreground)) !important;
 	background-color: hsl(var(--background)) !important;
@@ -816,12 +817,14 @@ input[class*="react-international-phone"],
 }
 
 /* Remove any default focus shadows that might interfere */
+/* biome-ignore lint/style/noDescendingSpecificity: light focus ring; the earlier .dark nested input selector (0,3,1) has higher specificity and wins in dark mode whatever the order */
 .react-international-phone-input input:focus {
 	box-shadow: 0 0 0 2px hsl(var(--ring)) !important;
 	outline: none !important;
 }
 
 /* Focus ring consistency (light) - matching inputAlt.tsx exactly, kept before the .dark rules (ascending specificity) */
+/* biome-ignore lint/style/noDescendingSpecificity: light focus ring; the earlier .dark nested input selector (0,3,1) has higher specificity and wins in dark mode whatever the order */
 .react-international-phone-input input:focus {
 	box-shadow: 0 0 0 2px hsl(var(--ring)) !important; /* Same as inputAlt.tsx */
 	outline: none !important;
@@ -868,6 +871,7 @@ input[class*="react-international-phone"],
 }
 
 /* Dark theme specific styling for the flag button */
+/* biome-ignore lint/style/noDescendingSpecificity: dark flag button rule kept after the earlier .dark :hover state, which has higher specificity and wins on hover whatever the order */
 .dark .react-international-phone-country-selector-button {
 	background-color: rgb(39 39 42) !important; /* zinc-800 */
 	border-color: rgb(82 82 91) !important; /* zinc-600 */

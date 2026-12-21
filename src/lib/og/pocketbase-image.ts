@@ -26,8 +26,7 @@ const EMBEDDED_MAX_SIDE = 600
 type Embedding = { maxSide: number }
 
 export type PocketBaseImage =
-	| { ok: true; png: Buffer }
-	| { ok: false; status: 400 | 403 | 404 | 413 | 415 | 502 | 504; message: string }
+	{ ok: true; png: Buffer } | { ok: false; status: 400 | 403 | 404 | 413 | 415 | 502 | 504; message: string }
 
 function refused(status: Exclude<PocketBaseImage, { ok: true }>['status'], message: string): PocketBaseImage {
 	return { ok: false, status, message }

@@ -71,9 +71,7 @@ export default function CardMarket({ locale, eventData, bibSale, trackWhere, pos
 			? Math.min(officialPrice, originalPrice)
 			: officialPrice > 0
 				? officialPrice
-				: originalPrice > 0
-					? originalPrice
-					: 0
+				: Math.max(originalPrice, 0)
 
 	// Calculate discount percentage based on the lowest reference price
 	const discountPercentage =
