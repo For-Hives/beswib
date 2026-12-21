@@ -40,9 +40,9 @@
 			"automerge": false
 		},
 		{
-			"description": "@types/node follows the Node that runs the app (22 in production, 24 in CI): no types of a newer major, they would let APIs through that production does not have",
+			"description": "@types/node follows the Node that runs the app (26 in production, set by .node-version, and in CI): no types of a newer major, they would let APIs through that production does not have",
 			"matchPackageNames": ["@types/node"],
-			"allowedVersions": "<25"
+			"allowedVersions": "<27"
 		},
 		{
 			"description": "A Sentry major can change what the SDK sends by default (11 turned cookies, request bodies and IP addresses on unless dataCollection says otherwise, see sentry.data-collection.ts): a migration of its own, with the envelopes compared before and after. The PR is opened so that the checks say what breaks, and never merged on its own",
