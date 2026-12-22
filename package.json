@@ -20,6 +20,8 @@
 		"test": "vitest",
 		"test:run": "vitest run",
 		"test:coverage": "vitest run --coverage",
+		"test:integration": "vitest run --config vitest.integration.config.mjs",
+		"test:e2e": "playwright test",
 		"precommit": "lint-staged",
 		"prepare": "husky"
 	},
@@ -107,6 +109,7 @@
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.11",
+		"@playwright/test": "1.66.1",
 		"@tailwindcss/postcss": "4.3.5",
 		"@tailwindcss/typography": "0.5.20",
 		"@types/node": "26.6.12",

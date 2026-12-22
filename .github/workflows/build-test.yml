@@ -8,6 +8,11 @@ on:
     branches:
       - main
 
+# A new commit on a pull request makes the run of the previous one useless. On main every commit keeps its run.
+concurrency:
+  group: build-test-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
 jobs:
   build-test:
     runs-on: ubuntu-latest
@@ -15,6 +20,14 @@ jobs:
 
     permissions:
       contents: read
+
+    # No secret: the base is a throwaway one, started below, and the Clerk values are made up. The publishable
+    # key only has the right shape ("pk_live_", then the base64 of "clerk.example.test$"), and the middleware
+    # treats every visitor as signed out. So a pull request of Dependabot runs like any other.
+    env:
+      NEXT_PUBLIC_POCKETBASE_URL: http://127.0.0.1:8090
+      NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: pk_live_Y2xlcmsuZXhhbXBsZS50ZXN0JA==
+      CLERK_SECRET_KEY: placeholder-not-a-clerk-key
 
     steps:
       # Nothing here pushes: the token of the job is not left in the git configuration.
@@ -37,23 +50,30 @@ jobs:
         run: pnpm check
       - name: "Run Tests"
         run: pnpm test:run
-      # Only the build and the smoke test read the base (the build prerenders the pages): the install,
-      # the type check, the lint and the tests run without these values, the tests stub their own.
+      # The PocketBase version of production with invented records (e2e/pocketbase.mjs). Prints its token,
+      # which opens nothing else and goes away with the runner.
+      - name: "Start the Throwaway Base"
+        run: node e2e/pocketbase.mjs >> "$GITHUB_ENV"
+      - name: "Integration Tests"
+        run: pnpm test:integration
+      # Reads the base: the build prerenders the pages
       - name: "Build Project"
-        env:
-          NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY }}
-          NEXT_PUBLIC_POCKETBASE_URL: ${{ secrets.NEXT_PUBLIC_POCKETBASE_URL }}
-          POCKETBASE_TOKEN: ${{ secrets.POCKETBASE_TOKEN }}
         run: pnpm build
       # Starts the build as production does (next start) and asks for the main pages, the health
       # check included: each must answer with its own content and the server must log no error
-      # (scripts/ci/smoke-test.mjs). Same values as the build: the events page reads the base on each
-      # request. The marketplace is not asked for: it writes to the base on each request. CLERK_SECRET_KEY is a placeholder, not a key: the middleware needs
-      # a value, and treats these requests, which carry no session, as signed out.
+      # (scripts/ci/smoke-test.mjs).
       - name: "Smoke Test"
-        env:
-          NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY }}
-          NEXT_PUBLIC_POCKETBASE_URL: ${{ secrets.NEXT_PUBLIC_POCKETBASE_URL }}
-          POCKETBASE_TOKEN: ${{ secrets.POCKETBASE_TOKEN }}
-          CLERK_SECRET_KEY: placeholder-not-a-clerk-key
         run: node scripts/ci/smoke-test.mjs
+      # Every public page and three journeys in Chromium, on the same build (e2e/)
+      - name: "Install Chromium"
+        run: pnpm exec playwright install --with-deps --only-shell chromium
+      - name: "Browser Tests"
+        run: pnpm test:e2e
+      - name: "Keep the Traces of the Failed Browser Tests"
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: browser-traces
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7
