@@ -9,8 +9,9 @@ const __dirname = dirname(__filename)
 export default defineConfig({
 	test: {
 		setupFiles: ['./src/tests/setup.ts'],
-		// Claude Code worktrees are full copies of the repository, tests included
-		exclude: [...configDefaults.exclude, '.claude/**'],
+		// Claude Code worktrees are full copies of the repository, tests included. e2e/ needs a base and a build:
+		// Playwright and vitest.integration.config.mjs run it
+		exclude: [...configDefaults.exclude, '.claude/**', 'e2e/**'],
 		globals: true,
 		environment: 'jsdom',
 	},

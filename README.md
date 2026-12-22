@@ -133,6 +133,14 @@ Next.js (App Router) + TypeScript, installed with pnpm. Copy `.exemple.env` to `
 - `pnpm check:write`: apply formatting, safe lint fixes and import order.
 - `pnpm tsc`: type check.
 - `pnpm test:run`: unit tests (Vitest).
+- `pnpm test:integration` and `pnpm test:e2e`: the queries against a real PocketBase, then every public page of the production build in Chromium. They need a throwaway base (Docker), and a build made against it:
+
+  ```sh
+  export NEXT_PUBLIC_POCKETBASE_URL=http://127.0.0.1:8090 CLERK_SECRET_KEY=placeholder-not-a-clerk-key
+  export NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_live_Y2xlcmsuZXhhbXBsZS50ZXN0JA==
+  export "$(node e2e/pocketbase.mjs)"
+  pnpm test:integration && rm -rf .next && pnpm build && pnpm test:e2e
+  ```
 - `pnpm build`: production build.
 
 The commit hook (Husky + lint-staged) runs Biome on the staged files and rejects warnings.
