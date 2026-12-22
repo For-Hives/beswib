@@ -23,14 +23,6 @@ export function getPocketBaseUrl(): string {
 }
 
 /**
- * Check if we're in production environment
- */
-export function isProduction(): boolean {
-	const url = process.env.NEXT_PUBLIC_POCKETBASE_URL
-	return url?.includes('api.beswib.com') === true && !url?.includes('staging')
-}
-
-/**
  * Generate absolute URL for a PocketBase file
  * @param record The PocketBase record containing the file
  * @param filename The filename from the record
