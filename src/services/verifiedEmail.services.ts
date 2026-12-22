@@ -2,10 +2,12 @@ import 'server-only'
 
 import { DateTime } from 'luxon'
 import {
+	MAX_CODE_ATTEMPTS,
 	MAX_DAILY_ATTEMPTS,
 	RESEND_COOLDOWN_MINUTES,
 	VERIFICATION_EXPIRY_MINUTES,
 } from '@/constants/verifiedEmail.constant'
+import { SlidingWindowLimiter } from '@/lib/security/rate-limit'
 import { pb } from '@/lib/services/pocketbase'
 import { pbDateToLuxon } from '@/lib/utils/date'
 import type { CreateVerifiedEmailRequest, VerifiedEmail, VerifyEmailRequest } from '@/models/verifiedEmail.model'
@@ -200,6 +202,10 @@ export async function createVerifiedEmail(data: CreateVerifiedEmailRequest): Pro
 	}
 }
 
+// The codes tried against one code sent, for as long as it is valid: a code has six digits, and without a limit
+// a script goes through them all before it expires. A new code starts a new count.
+const codeAttempts = new SlidingWindowLimiter(MAX_CODE_ATTEMPTS, VERIFICATION_EXPIRY_MINUTES * 60 * 1000)
+
 /**
  * Verifies an email with the provided code
  */
@@ -216,6 +222,11 @@ export async function verifyEmail(data: VerifyEmailRequest): Promise<ServiceResu
 		const expiresAt = pbDateToLuxon(record.expiresAt as string)
 		if (expiresAt != null && expiresAt.toJSDate() < new Date()) {
 			return createErrorResult('VERIFICATION_CODE_EXPIRED')
+		}
+
+		// Counted before the comparison: once the attempts are used, the right code is refused too
+		if (!codeAttempts.consume(`${record.id}:${String(record.verificationCode)}`)) {
+			return createErrorResult('RATE_LIMIT_EXCEEDED')
 		}
 
 		// Check if code matches

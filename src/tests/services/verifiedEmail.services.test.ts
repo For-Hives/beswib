@@ -1,6 +1,7 @@
+import { DateTime } from 'luxon'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { createVerifiedEmail, resendVerificationCode } from '@/services/verifiedEmail.services'
+import { createVerifiedEmail, resendVerificationCode, verifyEmail } from '@/services/verifiedEmail.services'
 
 // Mock the notification service
 vi.mock('@/services/notification.service', () => ({
@@ -99,6 +100,47 @@ describe('verifiedEmail.services', () => {
 			expect(result.success).toBe(false)
 			expect(result.error).toContain('wait')
 			expect(mockCreate).not.toHaveBeenCalled()
+		})
+	})
+
+	describe('verifyEmail', () => {
+		const pending = (id: string, verificationCode: string) =>
+			mockGetOne.mockResolvedValue({ verificationCode, isVerified: false, id })
+		const attempt = async (verifiedEmailId: string, verificationCode: string) =>
+			(await verifyEmail({ verifiedEmailId, verificationCode })).error
+
+		beforeEach(async () => {
+			const { pbDateToLuxon } = await import('@/lib/utils/date')
+			vi.mocked(pbDateToLuxon).mockReturnValue(DateTime.now().plus({ minutes: 10 }))
+			mockUpdate.mockResolvedValue({ isVerified: true, id: 'verified' })
+		})
+
+		it('refuses the sixth code tried against the same one, even the right one', async () => {
+			pending('guessed', '123456')
+
+			for (let count = 0; count < 5; count++) {
+				expect(await attempt('guessed', '000000')).toBe('INVALID_VERIFICATION_CODE')
+			}
+			expect(await attempt('guessed', '123456')).toBe('RATE_LIMIT_EXCEEDED')
+			expect(mockUpdate).not.toHaveBeenCalled()
+		})
+
+		it('accepts the right code on the fifth attempt', async () => {
+			pending('clumsy', '123456')
+
+			for (let count = 0; count < 4; count++) await attempt('clumsy', '000000')
+			expect((await verifyEmail({ verifiedEmailId: 'clumsy', verificationCode: '123456' })).success).toBe(true)
+			expect(mockUpdate).toHaveBeenCalledWith('clumsy', expect.objectContaining({ isVerified: true }))
+		})
+
+		it('counts again from zero for a new code, and for another address', async () => {
+			pending('resent', '123456')
+			for (let count = 0; count < 6; count++) await attempt('resent', '000000')
+
+			pending('resent', '654321')
+			expect(await attempt('resent', '000000')).toBe('INVALID_VERIFICATION_CODE')
+			pending('other', '123456')
+			expect(await attempt('other', '000000')).toBe('INVALID_VERIFICATION_CODE')
 		})
 	})
 
