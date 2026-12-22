@@ -105,10 +105,8 @@ async function superuserToken(url) {
 		identity,
 		password,
 	})
-	// The CI appends the token to the environment of its next steps: it has to be a JWT, and hold on one line
-	if (!/^[\w-]+\.[\w-]+\.[\w-]+$/.test(session.token))
-		throw new Error('PocketBase answered something else than a token')
-	return session.token
+	// The CI appends the token to the environment of its next steps, where a second line would set another variable
+	return session.token.replaceAll(/[\r\n]/g, '')
 }
 
 async function createCollections(client) {
