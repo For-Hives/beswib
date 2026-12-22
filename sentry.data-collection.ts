@@ -9,7 +9,7 @@
 // whatever the case. A name nobody listed leaves as it came, so a new URL that carries a person needs its
 // parameter added here.
 
-import type * as Sentry from '@sentry/nextjs'
+import type { ExhaustiveDataCollection } from '@sentry/nextjs'
 
 // Header and query-parameter names that carry a visitor's address or identity: the list Sentry 10 applied while
 // `sendDefaultPii` was off. Names that look like a secret (auth, token, cookie, key, session, password...) are
@@ -27,12 +27,10 @@ const ADDRESS_AND_IDENTITY_NAMES = ['forwarded', '-ip', 'remote-', 'via', '-user
 //   outgoing request. The collection, the sort and the page of the query stay readable.
 const PERSONAL_QUERY_PARAMS = ['mail', 'name', 'message', 'user', 'tracking', 'merchant', 'phone', 'filter']
 
-type DataCollection = NonNullable<Parameters<typeof Sentry.init>[0]['dataCollection']>
-
-// `Required`: a category added by a later SDK version fails the type check until it is decided here, instead of
-// starting to collect unseen (Renovate merges Sentry minors on its own). `frameContextLines` is only the number of
-// source lines shown around a stack frame.
-export const dataCollection: Required<Omit<DataCollection, 'frameContextLines'>> = {
+// `ExhaustiveDataCollection`, exported by the SDK, makes every key required, nested keys included: a category or a
+// sub-key added by a later SDK version (a third flag under `genAI`, say) fails the type check until it is decided
+// here, instead of starting to collect unseen (Renovate merges Sentry minors on its own).
+export const dataCollection: ExhaustiveDataCollection = {
 	// No user id, e-mail or IP address taken from the request
 	userInfo: false,
 	// Cookies hold the Clerk session
@@ -62,4 +60,8 @@ export const dataCollection: Required<Omit<DataCollection, 'frameContextLines'>>
 	queues: false,
 	// Local variables of a failing function hold whatever the request carried
 	stackFrameVariables: false,
+	// Lines of code the server reads from its own files around each frame of a stack trace (5 by default). Code,
+	// not a visitor's data, but the setting that sends the least. Sentry fills in the source from the source maps
+	// uploaded at build time when they carry it.
+	frameContextLines: 0,
 }

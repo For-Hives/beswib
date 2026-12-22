@@ -59,7 +59,7 @@ describe('isGoogleHit', () => {
 
 	it.each([
 		['/api/waitlist/status?eventId=abc', 'a request of the app'],
-		['https://beswib.com/monitoring?o=1', 'the Sentry tunnel'],
+		['https://beswib.com/api/monitoring', 'the Sentry tunnel'],
 		['https://umami.wadefade.fr/api/send', 'Umami'],
 		['https://accounts.google.com/gsi/status?client_id=abc', 'Google sign-in'],
 		['https://www.google.com/recaptcha/api2/reload?k=abc', 'reCAPTCHA'],
