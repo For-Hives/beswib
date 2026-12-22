@@ -10,7 +10,7 @@
 // The token opens this base only, and the base goes away with the container.
 import { execFileSync } from 'node:child_process'
 import { randomBytes } from 'node:crypto'
-import { openAsBlob } from 'node:fs'
+import { existsSync, openAsBlob } from 'node:fs'
 import { resolve } from 'node:path'
 
 import { createClient } from '../scripts/archive/pocketbase-admin.mjs'
@@ -80,7 +80,9 @@ const FILES = [
 	{ collection: 'image_with_alt', id: 'e2eimagefr00001', field: 'image', file: 'public/mountain.png' },
 ]
 
-const docker = (...args) => execFileSync('docker', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] })
+// Where Docker installs itself, rather than the first `docker` of the PATH
+const DOCKER = ['/usr/bin/docker', '/usr/local/bin/docker', '/opt/homebrew/bin/docker'].find(existsSync)
+const docker = (...args) => execFileSync(DOCKER, args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] })
 
 async function waitUntilUp(url) {
 	const deadline = Date.now() + STARTUP_TIMEOUT_MS
@@ -103,6 +105,9 @@ async function superuserToken(url) {
 		identity,
 		password,
 	})
+	// The CI appends the token to the environment of its next steps: it has to be a JWT, and hold on one line
+	if (!/^[\w-]+\.[\w-]+\.[\w-]+$/.test(session.token))
+		throw new Error('PocketBase answered something else than a token')
 	return session.token
 }
 
@@ -133,6 +138,7 @@ async function sendFile(url, token, { collection, id, field, file }) {
 }
 
 const url = requireLocalBase()
+if (DOCKER == null) throw new Error('Docker is not installed on this machine')
 docker('rm', '--force', CONTAINER)
 docker('run', '--detach', '--rm', '--name', CONTAINER, '--publish', `127.0.0.1:${new URL(url).port}:8080`, IMAGE)
 await waitUntilUp(url)

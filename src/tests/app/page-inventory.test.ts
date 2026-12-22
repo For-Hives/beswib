@@ -28,6 +28,6 @@ describe('the pages of the app', () => {
 		const listed = [...opened, ...Object.keys(NOT_OPENED)]
 
 		expect(listed.filter(route => !routes.includes(route))).toEqual([])
-		expect(listed.length).toBe(new Set(listed).size)
+		expect(listed).toHaveLength(new Set(listed).size)
 	})
 })

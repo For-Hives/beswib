@@ -61,6 +61,17 @@ export const test = base.extend<Fixtures>({
 				if (window.location.protocol !== 'http:') return
 				window.localStorage.setItem('beswib.minemories-promo', JSON.stringify({ until: Date.now() + 86_400_000 }))
 			})
+			// The account pages draw mountains with a WebGL shader at every frame. Without a graphics card the processor
+			// does it, and the whole browser stops drawing for seconds, the pages of the next tests included. The first
+			// picture is enough to see that the shader compiles.
+			await context.addInitScript(() => {
+				const draw = WebGL2RenderingContext.prototype.drawElements
+				let drawn = false
+				WebGL2RenderingContext.prototype.drawElements = function (...args) {
+					if (!drawn) draw.apply(this, args)
+					drawn = true
+				}
+			})
 			context.on('console', message => {
 				if (message.type() !== 'error') return
 				if (expectedError !== '' && message.text().startsWith(expectedError)) return

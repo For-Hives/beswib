@@ -8,7 +8,7 @@ const LOCAL_HOSTNAMES = new Set(['127.0.0.1', 'localhost'])
 export function requireLocalBase(env = process.env) {
 	const value = env.NEXT_PUBLIC_POCKETBASE_URL ?? ''
 	const url = URL.canParse(value) ? new URL(value) : null
-	if (url == null || url.protocol !== 'http:' || !LOCAL_HOSTNAMES.has(url.hostname)) {
+	if (url?.protocol !== 'http:' || !LOCAL_HOSTNAMES.has(url.hostname)) {
 		throw new Error(
 			'NEXT_PUBLIC_POCKETBASE_URL must name a throwaway PocketBase on this machine (http://127.0.0.1:<port>): these checks write to it.'
 		)

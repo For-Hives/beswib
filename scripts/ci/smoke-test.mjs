@@ -43,7 +43,7 @@ const pages = [
 	...['es', 'it', 'de', 'ro', 'pt', 'nl', 'ko'].map(locale => ({
 		path: `/${locale}`,
 		html: locale,
-		body: [/<title>[^<]{10,}<\/title>/, h1('[^<\\s]')],
+		body: [/<title>[^<]{10,}<\/title>/, h1(String.raw`[^<\s]`)],
 	})),
 	{
 		path: '/en/events',
