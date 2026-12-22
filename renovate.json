@@ -56,6 +56,11 @@
 			"automerge": false
 		},
 		{
+			"description": "The checks run without Clerk (a made-up key, its library is not loaded): an update that breaks the sign-in form would stay green. Proposed, and merged by a person who has signed in with it",
+			"matchPackageNames": ["@clerk/nextjs", "@clerk/ui"],
+			"automerge": false
+		},
+		{
 			"description": "A major is read by a person before it is merged, whatever the rules above say, and its PR carries the label \"major\". Keep this rule and the next one last: the last rule that matches wins",
 			"matchUpdateTypes": ["major"],
 			"automerge": false,
