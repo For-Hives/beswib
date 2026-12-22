@@ -59,11 +59,10 @@ export default withSentryConfig(nextConfig, {
 
 	// Upload a larger set of source maps for prettier stack traces (increases build time)
 	widenClientFileUpload: true,
-	// Route browser requests to Sentry through a Next.js rewrite to circumvent ad-blockers.
-	// This can increase your server load as well as your hosting bill.
-	// Note: Check that the configured route will not match with your Next.js middleware, otherwise reporting of client-
-	// side errors will fail.
-	tunnelRoute: '/monitoring',
+	// No `tunnelRoute`: the browser SDK sends its envelopes through the app's own handler, set as `tunnel` in
+	// instrumentation-client.ts (src/app/api/monitoring/route.ts, which caps the body size). Since Sentry 11.13 that
+	// `tunnel` wins over `tunnelRoute` in the browser, and a `tunnelRoute` would still make the Node server answer a
+	// second, unused relay on its path.
 
 	// Only print logs for uploading source maps in CI
 	silent: !process.env.CI,

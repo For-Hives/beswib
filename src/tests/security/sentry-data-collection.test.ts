@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import * as Sentry from '@sentry/nextjs'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, expectTypeOf, it } from 'vitest'
 
 import { dataCollection } from '../../../sentry.data-collection'
 
@@ -27,6 +27,12 @@ describe('Sentry data collection policy', () => {
 		expect(dataCollection.databaseQueryData).toBe(false)
 		expect(dataCollection.queues).toBe(false)
 		expect(dataCollection.stackFrameVariables).toBe(false)
+		expect(dataCollection.frameContextLines).toBe(0)
+	})
+
+	it('decides every key the SDK knows, nested ones included', () => {
+		// Checked by tsc: a key added by a later SDK version, at any depth, fails the build until it is set here
+		expectTypeOf(dataCollection).toEqualTypeOf<Sentry.ExhaustiveDataCollection>()
 	})
 
 	it('masks the headers that carry an address, an identity or a URL copied with its query string', () => {
@@ -52,6 +58,14 @@ describe('Sentry data collection policy', () => {
 		expect(init).toMatch(/^\tdataCollection,$/m)
 		// A second policy written next to the shared one would win over it without anyone noticing
 		expect(source).not.toMatch(/dataCollection\s*:/)
+	})
+
+	it('sends the browser events through the one tunnel of the app, /api/monitoring', () => {
+		// The managed `tunnelRoute` of withSentryConfig lost to this `tunnel` in the browser, and made the Node server
+		// answer a second relay nobody used: it stays out, and src/app/api/monitoring/route.ts is the only way in
+		expect(readFileSync(join(process.cwd(), 'next.config.ts'), 'utf8')).not.toMatch(/tunnelRoute\s*:/)
+		const client = readFileSync(join(process.cwd(), 'instrumentation-client.ts'), 'utf8')
+		expect(client).toMatch(/^\ttunnel: '\/api\/monitoring',$/m)
 	})
 
 	it('keeps the telemetry of the source-map upload CLI off at build time', () => {
@@ -90,6 +104,12 @@ describe('what the SDK sends about a request under the policy', () => {
 
 	beforeEach(() => {
 		envelopes.length = 0
+	})
+
+	it('takes the policy as it is written, with no key left to a default of the SDK', () => {
+		// The SDK fills every key it is not given with its default, the permissive one: what it resolves must be the
+		// policy itself, whatever keys its next version adds
+		expect(client.getDataCollectionOptions()).toEqual(dataCollection)
 	})
 
 	// What a visitor's request looks like once it reaches the server: the cookie, the proxy's address headers,
