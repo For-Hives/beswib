@@ -70,7 +70,6 @@ const SelectAnimated = ({
 		const dropdown = dropdownRef.current
 
 		dropdown.style.position = 'fixed'
-		dropdown.style.top = `${triggerRect.bottom + 8}px`
 		dropdown.style.left = `${triggerRect.left}px`
 
 		if (contentClassName?.includes('w-full')) {
@@ -79,6 +78,14 @@ const SelectAnimated = ({
 			const minWidth = 120
 			dropdown.style.width = `${Math.max(triggerRect.width, minWidth)}px`
 		}
+
+		// Below the button, or above it when the list would run past the bottom of the window. offsetHeight, once the
+		// width is set: the entry animation shrinks what getBoundingClientRect would read
+		const gap = 8
+		const height = dropdown.offsetHeight
+		const below = triggerRect.bottom + gap
+		const fitsBelow = below + height <= window.innerHeight
+		dropdown.style.top = `${fitsBelow ? below : Math.max(gap, triggerRect.top - gap - height)}px`
 
 		dropdown.style.zIndex = '9999'
 	}, [isOpen, contentClassName])
