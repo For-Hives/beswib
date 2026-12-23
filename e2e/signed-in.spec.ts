@@ -87,9 +87,6 @@ test('the account menu opens, closes, leads to a page and signs out', async ({ p
 })
 
 test.describe('animated lists', () => {
-	// They always unfold downwards: opened near the bottom of a shorter window, their choices are out of reach
-	test.use({ viewport: { width: 1280, height: 1600 } })
-
 	test('a list opens over the page, takes the choice and gives the page back', async ({ page, context, baseURL }) => {
 		await signIn(context, ADMIN, baseURL)
 		await page.goto('/en/admin/event')
@@ -109,6 +106,32 @@ test.describe('animated lists', () => {
 		// What the list covers the page with is gone too: it would take this click
 		await button(page, '25').click()
 		await expectShown(button(page, '50'))
+	})
+
+	test('a list opens on the side of its button where all its choices fit', async ({ page, context, baseURL }) => {
+		await signIn(context, ADMIN, baseURL)
+		await page.goto('/en/admin/event')
+		await waitForHydration(page)
+		await refuseCookies(page)
+		const trigger = button(page, '10')
+
+		for (const [block, side] of [
+			['center', 'below'],
+			['end', 'above'],
+		] as const) {
+			await trigger.evaluate((element, to) => element.scrollIntoView({ block: to, behavior: 'instant' }), block)
+			const { y } = (await trigger.boundingBox()) ?? { y: Number.NaN }
+			await trigger.click()
+			for (const size of ['5', '25', '50']) {
+				await expectShown(button(page, size))
+				await expect(button(page, size)).toBeInViewport({ ratio: 1 })
+				const choice = (await button(page, size).boundingBox()) ?? { y: Number.NaN }
+				expect(choice.y > y ? 'below' : 'above').toBe(side)
+			}
+			// The list repeats the current choice: the last button of that name is in it
+			await button(page, '10').last().click()
+			await expect(button(page, '50')).toHaveCount(0)
+		}
 	})
 
 	test('the profile form keeps what is chosen in a list', async ({ page, context, baseURL }) => {
