@@ -154,6 +154,56 @@ test.describe('animated lists', () => {
 	})
 })
 
+test('the saved address stays here, only what is typed in the field is looked up', async ({
+	page,
+	context,
+	baseURL,
+}) => {
+	const lookedUp: (string | null)[] = []
+	await context.route('https://nominatim.openstreetmap.org/**', route => {
+		lookedUp.push(new URL(route.request().url()).searchParams.get('q'))
+		return route.fulfill({
+			headers: { 'access-control-allow-origin': '*' },
+			json: [
+				{
+					place_id: 1,
+					display_name: '12, Rue de la Dune, Nullepart-sur-Mer, 99999, France',
+					address: {
+						house_number: '12',
+						road: 'Rue de la Dune',
+						city: 'Nullepart-sur-Mer',
+						postcode: '99999',
+						country: 'France',
+					},
+				},
+			],
+		})
+	})
+	// The field waits one second after the last key before it asks
+	const waitPastTheDelay = () => page.waitForTimeout(2500)
+
+	await signIn(context, BUYER, baseURL)
+	await page.goto('/en/profile')
+	await waitForHydration(page)
+	await refuseCookies(page)
+	const address = page.getByLabel('Street Address')
+	await expect(address).toHaveValue(/^\d+ rue de l'Exemple$/)
+	await waitPastTheDelay()
+	expect(lookedUp).toEqual([])
+
+	// The suggestions only show while one of these is missing
+	for (const label of ['Postal Code', 'City', 'Country']) await page.getByLabel(label, { exact: true }).fill('')
+	await address.fill('')
+	await address.pressSequentially('12 rue de la Dune', { delay: 30 })
+	await button(page, '12, Rue de la Dune, Nullepart-sur-Mer, 99999, France France').click()
+	await expect(address).toHaveValue('12 Rue de la Dune')
+	await expect(page.getByLabel('Postal Code', { exact: true })).toHaveValue('99999')
+	await expect(page.getByLabel('City', { exact: true })).toHaveValue('Nullepart-sur-Mer')
+	await expect(page.getByLabel('Country', { exact: true })).toHaveValue('France')
+	await waitPastTheDelay()
+	expect(lookedUp).toEqual(['12 rue de la Dune'])
+})
+
 test('an article is created with the picture chosen last', async ({ page, context, baseURL }) => {
 	const title = `Course fictive ${Date.now()}`
 	await signIn(context, ADMIN, baseURL)
