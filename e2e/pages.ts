@@ -1,4 +1,15 @@
-import { ARTICLES, VISIBLE_BIB } from './seed-data.mjs'
+import {
+	type Account,
+	ADMIN,
+	ARTICLES,
+	BUYER,
+	LOGO_ORGANIZER_ID,
+	LOGO_ORGANIZER_NAME,
+	PAST_BIB,
+	SELLER,
+	SOLD_EVENT_NAME,
+	VISIBLE_BIB,
+} from './seed-data.mjs'
 
 // The pages opened in a browser on the production build, and what each must show. The texts are the ones of the
 // site: update them here when they change. A page.tsx of src/app in neither list below fails the unit tests
@@ -118,27 +129,117 @@ export const PAGES: PublicPage[] = [
 	{ route: '/[...slug]', path: '/en/no-such-page', h1: 'Page not found', noindex: true },
 ]
 
-const SIGN_IN_REQUIRED = 'sign-in required: only the redirect of a signed-out visitor is checked (e2e/journeys.spec.ts)'
+export interface SignedInPage {
+	route: string
+	path: string
+	account: Account
+	/** Its main heading, for the pages that have one */
+	h1?: string
+	/** What it shows once the base has answered: a page that could not read it still shows its heading */
+	text: (string | RegExp)[]
+}
 
-/** The pages no browser opens here, and why. */
-export const NOT_OPENED: Record<string, string> = Object.fromEntries(
-	[
-		'/admin',
-		'/admin/article',
-		'/admin/article/create',
-		'/admin/article/edit/[id]',
-		'/admin/event',
-		'/admin/event/create',
-		'/admin/event/edit/[id]',
-		'/admin/organizer',
-		'/admin/organizer/create',
-		'/admin/organizer/edit/[id]',
-		'/admin/organizer/validate',
-		'/dashboard',
-		'/dashboard/buyer',
-		'/dashboard/seller',
-		'/dashboard/seller/edit-bib/[bibId]',
-		'/dashboard/seller/request-event',
-		'/profile',
-	].map(route => [route, SIGN_IN_REQUIRED])
-)
+/** The pages that ask for an account (e2e/signed-in.spec.ts). */
+export const SIGNED_IN_PAGES: SignedInPage[] = [
+	// The counts of the events, the bibs and the users: 0 when the base does not answer
+	{ route: '/admin', path: '/en/admin', account: ADMIN, h1: 'Admin Dashboard', text: [/^[1-9]\d$/] },
+	{
+		route: '/admin/article',
+		path: '/en/admin/article',
+		account: ADMIN,
+		h1: 'Article Management',
+		text: [ARTICLES.fr.title],
+	},
+	{
+		route: '/admin/article/create',
+		path: '/en/admin/article/create',
+		account: ADMIN,
+		h1: 'Create New Article',
+		text: ['Upload file'],
+	},
+	{
+		route: '/admin/article/edit/[id]',
+		path: '/en/admin/article/edit/e2earticleen001',
+		account: ADMIN,
+		h1: 'Edit Article',
+		text: [ARTICLES.en.heading],
+	},
+	{
+		route: '/admin/event',
+		path: '/en/admin/event',
+		account: ADMIN,
+		h1: 'Event Management',
+		text: [PAST_BIB.eventName],
+	},
+	{
+		route: '/admin/event/create',
+		path: '/en/admin/event/create',
+		account: ADMIN,
+		h1: 'Create New Event',
+		text: ['Configure your racing event for the Beswib platform'],
+	},
+	{
+		route: '/admin/event/edit/[id]',
+		path: `/en/admin/event/edit/${VISIBLE_BIB.eventId}`,
+		account: ADMIN,
+		h1: 'Edit Event',
+		text: [VISIBLE_BIB.eventName],
+	},
+	{
+		route: '/admin/organizer',
+		path: '/en/admin/organizer',
+		account: ADMIN,
+		h1: 'Organizers Management',
+		text: [LOGO_ORGANIZER_NAME],
+	},
+	{
+		route: '/admin/organizer/create',
+		path: '/en/admin/organizer/create',
+		account: ADMIN,
+		h1: 'Add New Organizer',
+		text: ['Upload file'],
+	},
+	{
+		route: '/admin/organizer/edit/[id]',
+		path: `/en/admin/organizer/edit/${LOGO_ORGANIZER_ID}`,
+		account: ADMIN,
+		h1: 'Edit Organizer',
+		text: [LOGO_ORGANIZER_NAME],
+	},
+	{
+		route: '/admin/organizer/validate',
+		path: '/en/admin/organizer/validate',
+		account: ADMIN,
+		h1: 'Validate Organizers',
+		// The organizers of the seed, all approved
+		text: [/^4$/, 'No pending organizers'],
+	},
+	{ route: '/dashboard', path: '/en/dashboard', account: BUYER, h1: 'Dashboard', text: [BUYER.firstName] },
+	{
+		route: '/dashboard/buyer',
+		path: '/en/dashboard/buyer',
+		account: BUYER,
+		text: ['Buyer Dashboard', BUYER.email, SOLD_EVENT_NAME],
+	},
+	{
+		route: '/dashboard/seller',
+		path: '/en/dashboard/seller',
+		account: SELLER,
+		h1: 'Seller Dashboard',
+		text: [SOLD_EVENT_NAME, VISIBLE_BIB.eventName],
+	},
+	{
+		route: '/dashboard/seller/edit-bib/[bibId]',
+		path: `/en/dashboard/seller/edit-bib/${VISIBLE_BIB.id}`,
+		account: SELLER,
+		h1: 'Edit Bib Listing',
+		text: [VISIBLE_BIB.eventName],
+	},
+	{
+		route: '/dashboard/seller/request-event',
+		path: '/en/dashboard/seller/request-event',
+		account: SELLER,
+		text: ['Beswib is archived: no new event can be requested.'],
+	},
+	{ route: '/profile', path: '/en/profile', account: BUYER, h1: 'My Profile', text: ['Profile Complete'] },
+]

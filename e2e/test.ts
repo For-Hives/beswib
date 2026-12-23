@@ -18,6 +18,9 @@ const THIRD_PARTIES: Record<string, Parameters<Route['fulfill']>[0]> = {
 		reset: () => {},
 		remove: () => {},
 	}`),
+	// The profile form: the flag of the phone number, and the suggestions for the address
+	'cdnjs.cloudflare.com': { contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg"/>' },
+	'nominatim.openstreetmap.org': json([]),
 	'latest.currency-api.pages.dev': json({ date: '2026-01-01', eur: { eur: 1, usd: 1.1, ron: 5, krw: 1600 } }),
 }
 
@@ -92,6 +95,13 @@ export const test = base.extend<Fixtures>({
 /** The card that says the project is archived only shows once React runs in the page. */
 export async function waitForHydration(page: Page) {
 	await expect(page.getByRole('complementary', { name: /^(Archived project|Projet archivé)$/ })).toBeVisible()
+}
+
+/** Closes the cookie banner, which lies over the bottom of the page and takes the clicks meant for it. */
+export async function refuseCookies(page: Page) {
+	const refuse = page.getByRole('button', { name: 'Reject All' })
+	await refuse.click()
+	await expect(refuse).toBeHidden()
 }
 
 export { expect }

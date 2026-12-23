@@ -1,7 +1,7 @@
 import { createClient } from '../scripts/archive/pocketbase-admin.mjs'
 import { requireLocalBase } from './local-base.mjs'
 import { LOCKED_BIB, PAST_BIB, PRIVATE_BIB, VISIBLE_BIB } from './seed-data.mjs'
-import { expect, test, waitForHydration } from './test'
+import { expect, refuseCookies, test, waitForHydration } from './test'
 
 const base = createClient({ url: requireLocalBase(), token: process.env.POCKETBASE_TOKEN ?? '' })
 const bibPath = (id: string) => `/api/collections/bibs/records/${id}`
@@ -35,9 +35,7 @@ test.describe('contact form', () => {
 	test('reaches the server, which asks for the anti-robot check', async ({ page }) => {
 		await page.goto('/en/contact')
 		await waitForHydration(page)
-		const consent = page.getByRole('button', { name: 'Reject All' })
-		await consent.click()
-		await expect(consent).toBeHidden()
+		await refuseCookies(page)
 
 		await page.getByLabel('Your name').fill('Camille Fictive')
 		await page.getByLabel('Your email').fill('camille@example.com')
