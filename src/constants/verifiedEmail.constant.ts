@@ -4,6 +4,7 @@
 export const VERIFICATION_EXPIRY_MINUTES = 15
 export const RESEND_COOLDOWN_MINUTES = 5
 export const MAX_DAILY_ATTEMPTS = 3
+export const MAX_CODE_ATTEMPTS = 5
 
 /**
  * Email verification templates
