@@ -113,6 +113,8 @@ test.describe('animated lists', () => {
 		await page.goto('/en/admin/event')
 		await waitForHydration(page)
 		await refuseCookies(page)
+		// The rows arrive after the page and push the button down: wait for them before placing it.
+		await expectShown(page.getByText('Course Déjà Courue'))
 		const trigger = button(page, '10')
 
 		for (const [block, side] of [
