@@ -22,8 +22,8 @@ jobs:
       contents: read
 
     # No secret: the base is a throwaway one, started below, and the Clerk values are made up. The publishable
-    # key only has the right shape ("pk_live_", then the base64 of "clerk.example.test$"), and the middleware
-    # treats every visitor as signed out. So a pull request of Dependabot runs like any other.
+    # key only has the right shape ("pk_live_", then the base64 of "clerk.example.test$"), and the browser tests
+    # sign in through a stand-in for Clerk (e2e/clerk-api.mjs). So a pull request of Dependabot runs like any other.
     env:
       NEXT_PUBLIC_POCKETBASE_URL: http://127.0.0.1:8090
       NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: pk_live_Y2xlcmsuZXhhbXBsZS50ZXN0JA==
@@ -64,7 +64,7 @@ jobs:
       # (scripts/ci/smoke-test.mjs).
       - name: "Smoke Test"
         run: node scripts/ci/smoke-test.mjs
-      # Every public page and three journeys in Chromium, on the same build (e2e/)
+      # Every page, the ones behind sign-in included, and the journeys in Chromium, on the same build (e2e/)
       - name: "Install Chromium"
         run: pnpm exec playwright install --with-deps --only-shell chromium
       - name: "Browser Tests"
