@@ -130,5 +130,10 @@
 	},
 	"lint-staged": {
 		"*.{js,jsx,ts,tsx,mjs,cjs,json,jsonc,css,html}": "biome check --write --error-on-warnings --no-errors-on-unmatched"
+	},
+	"pnpm": {
+		"overrides": {
+			"@tailwindcss/typography>postcss-selector-parser": "6.1.6"
+		}
 	}
 }

@@ -9,3 +9,9 @@ packages:
 allowBuilds:
   core-js: false
   esbuild: false
+
+# Security: typography pins postcss-selector-parser 6.0.10. Remove once it asks for 6.1.6 or later.
+# Written in package.json ("pnpm.overrides") too, with the same value: pnpm 9, which builds the
+# deployments, only reads it there, and pnpm 12 only here. If they differ, the install fails.
+overrides:
+  '@tailwindcss/typography>postcss-selector-parser': 6.1.6
