@@ -1,6 +1,7 @@
 // What the throwaway base holds: the fictional content of the archive (scripts/archive/fictional-data.mjs,
-// untouched), plus what the public pages need to show every case: two articles with a picture, an organizer
-// with a logo, and three bibs the marketplace must not show. Pure: the only input is the date of the run.
+// untouched), plus what the pages need to show every case: two articles with a picture, an organizer with a
+// logo, three bibs the marketplace must not show, and an administrator. Pure: the only input is the date of
+// the run.
 import { buildFictionalData } from '../scripts/archive/fictional-data.mjs'
 
 const DAY_MS = 24 * 3600 * 1000
@@ -26,7 +27,20 @@ export const LOCKED_BIB = {
 }
 export const PRIVATE_BIB = { id: 'e2ebib000000003', eventId: 'e2eevent0000003', eventName: 'Course Au Dossard Privé' }
 
+/** @typedef {{ clerkId: string, email: string, firstName: string }} Account */
+
+// Who the tests sign in as (e2e/clerk.ts). The seller of VISIBLE_BIB has also sold a bib, to that buyer.
+/** @type {Account} */
+export const ADMIN = { clerkId: 'e2e_admin', email: 'ada.fictive@example.com', firstName: 'Ada' }
+/** @type {Account} */
+export const SELLER = { clerkId: 'fictional_05', email: 'lea.imaginaire.05@example.com', firstName: 'Léa' }
+/** @type {Account} */
+export const BUYER = { clerkId: 'fictional_10', email: 'jade.fictive.10@example.com', firstName: 'Jade' }
+export const ADMIN_ID = 'e2euser00000001'
+export const SOLD_EVENT_NAME = 'Ultra du Mont Exemple'
+
 export const LOGO_ORGANIZER_ID = 'demoorg00000001'
+export const LOGO_ORGANIZER_NAME = 'Les Foulées de Nullepart'
 
 export const ARTICLES = {
 	en: { slug: 'fictional-race-guide', title: 'A Guide to Races That Do Not Exist', heading: 'Before the start line' },
@@ -39,7 +53,8 @@ export const ARTICLES = {
 
 /** Every record to create, by collection, in an order that respects the relations. */
 export function buildSeed(now) {
-	const { organizer, events, users, bibs } = buildFictionalData(now)
+	const { organizer, events, users, verifiedEmails, bibs, transactions, waitlists } = buildFictionalData(now)
+	const [userModel] = users
 	const [eventModel] = events
 	const [bibModel] = bibs
 
@@ -51,7 +66,8 @@ export function buildSeed(now) {
 
 	return {
 		organizer,
-		users,
+		users: [...users, { ...userModel, ...ADMIN, id: ADMIN_ID, role: 'admin' }],
+		verifiedEmails,
 		events: [
 			...events,
 			...extra.map(({ eventId, eventName, days }) => ({
@@ -74,6 +90,8 @@ export function buildSeed(now) {
 				...bib,
 			})),
 		],
+		transactions,
+		waitlists,
 		image_with_alt: Object.keys(ARTICLES).map(locale => ({
 			id: `e2eimage${locale}00001`,
 			alt: `Mountain (${locale})`,

@@ -15,3 +15,6 @@ export function requireLocalBase(env = process.env) {
 	}
 	return url.origin
 }
+
+/** Where e2e/clerk-api.mjs stands in for the server API of Clerk: on this machine, whatever the environment says. */
+export const CLERK_API_URL = 'http://127.0.0.1:8091'
