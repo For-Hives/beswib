@@ -18,9 +18,9 @@ const THIRD_PARTIES: Record<string, Parameters<Route['fulfill']>[0]> = {
 		reset: () => {},
 		remove: () => {},
 	}`),
-	// The profile form: the flag of the phone number, and the suggestions for the address
+	// The profile form: the flag of the phone number. The address suggestions (nominatim.openstreetmap.org) are left
+	// out on purpose: opening a page must not ask for them, only the test that types an address answers them
 	'cdnjs.cloudflare.com': { contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg"/>' },
-	'nominatim.openstreetmap.org': json([]),
 	'latest.currency-api.pages.dev': json({ date: '2026-01-01', eur: { eur: 1, usd: 1.1, ron: 5, krw: 1600 } }),
 }
 

@@ -36,7 +36,7 @@ interface AddressInputProps {
 
 /**
  * Address input component with autocomplete suggestions from Nominatim API
- * Shows dropdown after 3+ words and 1 second delay
+ * Shows dropdown after 3+ words and 1 second delay. Only what is typed is looked up, never the value it is given
  */
 export const AddressInput = forwardRef<HTMLInputElement, AddressInputProps>(
 	(
@@ -60,9 +60,8 @@ export const AddressInput = forwardRef<HTMLInputElement, AddressInputProps>(
 			suggestions,
 			showSuggestionsDropdown,
 			showSuggestions,
-			setQuery,
 			selectSuggestion,
-			query,
+			search,
 			isLoading,
 			hideSuggestions,
 		} = useAddressAutocomplete({
@@ -71,13 +70,6 @@ export const AddressInput = forwardRef<HTMLInputElement, AddressInputProps>(
 			maxResults: 5,
 			debounceMs: 1000,
 		})
-
-		// Sync with external value - but avoid triggering if we just set it ourselves
-		useEffect(() => {
-			if (value !== query) {
-				setQuery(value)
-			}
-		}, [value, setQuery]) // Remove query from deps to avoid circular updates
 
 		// Check if other address fields are already completed
 		const areOtherFieldsComplete = () => {
@@ -121,7 +113,7 @@ export const AddressInput = forwardRef<HTMLInputElement, AddressInputProps>(
 		}, [otherFields, showSuggestions, hideSuggestions])
 
 		const handleInputChange = (newValue: string) => {
-			setQuery(newValue)
+			search(newValue)
 			onChange(newValue)
 		}
 
@@ -131,8 +123,6 @@ export const AddressInput = forwardRef<HTMLInputElement, AddressInputProps>(
 			// Use the extracted street address instead of the full display name
 			const streetAddress = components.street || formatAddressDisplay(suggestion)
 
-			// Update both query and parent value in a controlled way to avoid race conditions
-			setQuery(streetAddress)
 			onChange(streetAddress)
 
 			// Notify parent component with structured data
@@ -168,7 +158,7 @@ export const AddressInput = forwardRef<HTMLInputElement, AddressInputProps>(
 						id={id}
 						name={name}
 						placeholder={placeholder}
-						value={query}
+						value={value}
 						onChange={e => handleInputChange(e.target.value)}
 						onFocus={handleInputFocus}
 						onKeyDown={handleKeyDown}
