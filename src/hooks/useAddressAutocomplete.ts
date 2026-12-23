@@ -14,16 +14,14 @@ interface UseAddressAutocompleteOptions {
 }
 
 interface UseAddressAutocompleteReturn {
-	/** Current search query */
-	query: string
 	/** Array of address suggestions */
 	suggestions: NominatimResult[]
 	/** Whether a search is currently in progress */
 	isLoading: boolean
 	/** Whether the suggestions dropdown should be shown */
 	showSuggestions: boolean
-	/** Update the search query */
-	setQuery: (query: string) => void
+	/** Look up what the person has just typed, once they pause. Sends it to a third party: never call it for a saved address */
+	search: (query: string) => void
 	/** Select a suggestion and hide the dropdown */
 	selectSuggestion: (suggestion: NominatimResult) => void
 	/** Hide the suggestions dropdown */
@@ -42,7 +40,6 @@ export function useAddressAutocomplete(options: UseAddressAutocompleteOptions = 
 	const { minWords = 3, minLength = 3, maxResults = 5, debounceMs = 1000 } = options
 
 	const [isLoading, setIsLoading] = useState(false)
-	const [query, setQuery] = useState('')
 	const [showSuggestions, setShowSuggestions] = useState(false)
 	const [suggestions, setSuggestions] = useState<NominatimResult[]>([])
 
@@ -97,36 +94,36 @@ export function useAddressAutocomplete(options: UseAddressAutocompleteOptions = 
 		[maxResults, minLength, minWords]
 	)
 
-	// Debounced search effect
-	useEffect(() => {
-		// Clear existing timeout
+	const cancelPendingSearch = useCallback(() => {
 		if (debounceRef.current) {
 			clearTimeout(debounceRef.current)
 		}
+	}, [])
 
-		// Set new timeout
-		debounceRef.current = setTimeout(() => {
-			void searchAddressesDebounced(query)
-		}, debounceMs)
+	useEffect(() => cancelPendingSearch, [cancelPendingSearch])
 
-		// Cleanup on unmount
-		return () => {
-			if (debounceRef.current) {
-				clearTimeout(debounceRef.current)
-			}
-		}
-	}, [debounceMs, query, searchAddressesDebounced])
+	const search = useCallback(
+		(query: string) => {
+			cancelPendingSearch()
+			debounceRef.current = setTimeout(() => {
+				void searchAddressesDebounced(query)
+			}, debounceMs)
+		},
+		[cancelPendingSearch, debounceMs, searchAddressesDebounced]
+	)
 
 	const selectSuggestion = useCallback(() => {
 		// This callback can be used by parent components to handle selection
-		// Clear the internal state without modifying query (to avoid race conditions)
+		// Drop the search still to come, and the answer of the one already sent
+		cancelPendingSearch()
+		setIsLoading(false)
 		setSuggestions([])
 		setShowSuggestions(false)
 		lastRequestRef.current = ''
 
 		// Note: The actual suggestion handling is done in the AddressInput component
 		// This callback is primarily for clearing state
-	}, [])
+	}, [cancelPendingSearch])
 
 	const hideSuggestions = useCallback(() => {
 		setShowSuggestions(false)
@@ -148,9 +145,8 @@ export function useAddressAutocomplete(options: UseAddressAutocompleteOptions = 
 		suggestions,
 		showSuggestionsDropdown,
 		showSuggestions,
-		setQuery,
 		selectSuggestion,
-		query,
+		search,
 		isLoading,
 		hideSuggestions,
 		clearSuggestions,

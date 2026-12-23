@@ -56,7 +56,7 @@
 			"automerge": false
 		},
 		{
-			"description": "The checks run without Clerk (a made-up key, its library is not loaded): an update that breaks the sign-in form would stay green. Proposed, and merged by a person who has signed in with it",
+			"description": "The checks replace Clerk with stand-ins of their own (e2e/clerk.ts for its library, e2e/clerk-api.mjs for its server): an update that breaks the real sign-in would stay green. Proposed, and merged by a person who has signed in with it",
 			"matchPackageNames": ["@clerk/nextjs", "@clerk/ui"],
 			"automerge": false
 		},
