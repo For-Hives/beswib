@@ -15,3 +15,11 @@ allowBuilds:
 # deployments, only reads it there, and pnpm 12 only here. If they differ, the install fails.
 overrides:
   "@tailwindcss/typography>postcss-selector-parser": 6.1.6
+
+# Do not install a version published less than 1 day ago (1440 minutes), indirect dependencies
+# included. Next and its packages are released together and skip this delay, so that a security fix
+# goes through at once: keep them at an exact version in package.json.
+minimumReleaseAge: 1440
+minimumReleaseAgeExclude:
+  - next
+  - "@next/*"
