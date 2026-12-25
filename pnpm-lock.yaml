@@ -15,8 +15,8 @@ importers:
         specifier: 4.0.149
         version: 4.0.149(zod@4.6.7)
       '@c15t/nextjs':
-        specifier: 3.3.0
-        version: 3.3.0(next@16.5.3(@opentelemetry/api@1.9.1)(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.1.2)
+        specifier: 3.4.0
+        version: 3.4.0(next@16.5.3(@opentelemetry/api@1.9.1)(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.1.2)
       '@clerk/localizations':
         specifier: 4.30.0
         version: 4.30.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -467,17 +467,17 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@c15t/core@3.3.0':
-    resolution: {integrity: sha512-kHhGEXObi6+oag7sY7KRXU2pArPVSrhkm8PnAw4JlJz8q/6uVC46bjm1m2G7USbAqORbyeg4o305WNTgq8oA7w==}
+  '@c15t/core@3.4.0':
+    resolution: {integrity: sha512-GFNbeUrZJ631NB3bF+Vm8uJtDsfCZvhBS4+fYhnYF3EE4yQG+svxq69wKqGmWuC2nTSIPy4TlTYVk9LMD8LxAw==}
 
-  '@c15t/dev-tools@3.3.0':
-    resolution: {integrity: sha512-3Yn+DFxZ8h1NPtlOOHGv4E0ZLD+dyFpo4Kr9v5764deL1UsKK+il/HufqOyb6XX9R7EhBLdulhuBC21yvCZWuQ==}
+  '@c15t/dev-tools@3.4.0':
+    resolution: {integrity: sha512-P+ZE2fI+aNC1ScDQUCnTA+CXrnOAa8jo1gcL9zeAoMtfrzzNcjq/qNwAxmSVEFcAKOVY87hiNDOw1LsQEwiaqQ==}
 
-  '@c15t/iab@3.3.0':
-    resolution: {integrity: sha512-siEjNFZzWtn/o5G6gzXGZ+z7dIzXlZD6usfgwCiX02sg1SnTyK3Yzqka5BVRRcRTKuQpFz9r79jjXfjiWTY86g==}
+  '@c15t/iab@3.4.0':
+    resolution: {integrity: sha512-hdrqYPEikdRyvkAoSh2PBO7fdmVMC9vrweT1y+1YRXxCYVhVz4EMcuN3SeZX+zCX+/CpPoOIc3f7DqFXW5M+iA==}
 
-  '@c15t/nextjs@3.3.0':
-    resolution: {integrity: sha512-MglHnEktOXPxhOHif5UKuORcSvL6u5C73Cl6MEBhVIcv9Rw+vSqFFO7LR24L1pBaSyshw1I9rgPcULwypqjGVA==}
+  '@c15t/nextjs@3.4.0':
+    resolution: {integrity: sha512-Lrx2DWRE90WlRKM29x0Uf+3KmnuRjKmq8zxb+AGwJtZVv51KoiYA4QQddUs1sqzdVZ96CNNpufHxcrWOfZ0EAg==}
     peerDependencies:
       next: ^15.0.0 || ^16.0.0
       react: ^18.0.0 || ^19.0.0 || ^19.0.0-rc
@@ -490,8 +490,8 @@ packages:
       react-dom:
         optional: true
 
-  '@c15t/react@3.3.0':
-    resolution: {integrity: sha512-lJLVVTjT9DkVgsF6Tue4mQJtMxVtTQyrqFfJNfXq7tEEcfGsgTZMVDEJF86CSmDPwlhPXa0P6hLd8h2q8eDMwg==}
+  '@c15t/react@3.4.0':
+    resolution: {integrity: sha512-euGvLMi6EDCBhWqWlQsZvBfYAD35ZR7dT4+TxHJBHfRTglQXZFVJU0ekE2lbrui9/MZ2RZK3KBuS/J/I3m9rRw==}
     peerDependencies:
       react: ^18.0.0 || ^19.0.0 || ^19.0.0-rc
       react-dom: ^18.0.0 || ^19.0.0 || ^19.0.0-rc
@@ -501,14 +501,14 @@ packages:
       react-dom:
         optional: true
 
-  '@c15t/schema@3.2.0':
-    resolution: {integrity: sha512-nID9YMb1cta+UUvqAiq4khyU8eszqc9oCD66Qfz3ISabwghVhRgP8+pfeeno8f0183DAZnjf115JUfJIFrtxng==}
+  '@c15t/schema@3.2.1':
+    resolution: {integrity: sha512-UPnvLHrRDSKZqzt/tkCvjek/Lgc2D6dzbRIHOWgec+vJ0/p4g30fLPL83YS5sMsHiOjmT2Vr98ILcKou9Bhjgg==}
 
   '@c15t/translations@3.2.2':
     resolution: {integrity: sha512-hjtwHbyOFtbG0iEIBmgiyZH1fQpxxnKR4voQTywZD+uKd0Vb1asgzb27WcL+Dua3pBcNFw0nbH6KTxwe+d3vHg==}
 
-  '@c15t/ui@3.2.0':
-    resolution: {integrity: sha512-xyVRSVs4F1UvU3T/5nWJD5wcAZsHfcq6pX4LgAzGnfiopbelYHDWpEV1/sd8+1Krj/xrNyoZUrxQThksuAshEQ==}
+  '@c15t/ui@3.2.1':
+    resolution: {integrity: sha512-HEA4mpcWEzNjE21Uf5czMXXi+6cZtqUx233FhUu2Jvqro8JOjoZ3H8a87Y2OtpNQ+hzCxkA96xmWohgMEh0hXA==}
 
   '@clerk/backend@3.41.0':
     resolution: {integrity: sha512-sDGzXhdLW5JvB/KgEZNrXwPnfP96ojq0M1xv33xnf0THYnqEjbYrx+paBezLoXm1ABMNMAROmdECypexDk63Yw==}
@@ -4936,32 +4936,32 @@ snapshots:
   '@biomejs/cli-win32-x64@2.6.12':
     optional: true
 
-  '@c15t/core@3.3.0(typescript@7.1.2)':
+  '@c15t/core@3.4.0(typescript@7.1.2)':
     dependencies:
-      '@c15t/schema': 3.2.0(typescript@7.1.2)
+      '@c15t/schema': 3.2.1(typescript@7.1.2)
       '@c15t/translations': 3.2.2
     transitivePeerDependencies:
       - typescript
 
-  '@c15t/dev-tools@3.3.0(typescript@7.1.2)':
+  '@c15t/dev-tools@3.4.0(typescript@7.1.2)':
     dependencies:
-      '@c15t/core': 3.3.0(typescript@7.1.2)
+      '@c15t/core': 3.4.0(typescript@7.1.2)
     transitivePeerDependencies:
       - typescript
 
-  '@c15t/iab@3.3.0(typescript@7.1.2)':
+  '@c15t/iab@3.4.0(typescript@7.1.2)':
     dependencies:
-      '@c15t/core': 3.3.0(typescript@7.1.2)
-      '@c15t/schema': 3.2.0(typescript@7.1.2)
+      '@c15t/core': 3.4.0(typescript@7.1.2)
+      '@c15t/schema': 3.2.1(typescript@7.1.2)
       '@iabtechlabtcf/core': 1.5.22
     transitivePeerDependencies:
       - typescript
 
-  '@c15t/nextjs@3.3.0(next@16.5.3(@opentelemetry/api@1.9.1)(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.1.2)':
+  '@c15t/nextjs@3.4.0(next@16.5.3(@opentelemetry/api@1.9.1)(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.1.2)':
     dependencies:
-      '@c15t/core': 3.3.0(typescript@7.1.2)
-      '@c15t/react': 3.3.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.1.2)
-      '@c15t/schema': 3.2.0(typescript@7.1.2)
+      '@c15t/core': 3.4.0(typescript@7.1.2)
+      '@c15t/react': 3.4.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.1.2)
+      '@c15t/schema': 3.2.1(typescript@7.1.2)
       '@c15t/translations': 3.2.2
     optionalDependencies:
       next: 16.5.3(@opentelemetry/api@1.9.1)(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -4970,14 +4970,14 @@ snapshots:
     transitivePeerDependencies:
       - typescript
 
-  '@c15t/react@3.3.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.1.2)':
+  '@c15t/react@3.4.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@7.1.2)':
     dependencies:
-      '@c15t/core': 3.3.0(typescript@7.1.2)
-      '@c15t/dev-tools': 3.3.0(typescript@7.1.2)
-      '@c15t/iab': 3.3.0(typescript@7.1.2)
-      '@c15t/schema': 3.2.0(typescript@7.1.2)
+      '@c15t/core': 3.4.0(typescript@7.1.2)
+      '@c15t/dev-tools': 3.4.0(typescript@7.1.2)
+      '@c15t/iab': 3.4.0(typescript@7.1.2)
+      '@c15t/schema': 3.2.1(typescript@7.1.2)
       '@c15t/translations': 3.2.2
-      '@c15t/ui': 3.2.0(typescript@7.1.2)
+      '@c15t/ui': 3.2.1(typescript@7.1.2)
       '@types/google.maps': 3.65.3
     optionalDependencies:
       react: 19.3.1
@@ -4985,7 +4985,7 @@ snapshots:
     transitivePeerDependencies:
       - typescript
 
-  '@c15t/schema@3.2.0(typescript@7.1.2)':
+  '@c15t/schema@3.2.1(typescript@7.1.2)':
     dependencies:
       '@c15t/translations': 3.2.2
       base-x: 5.0.1
@@ -4995,9 +4995,9 @@ snapshots:
 
   '@c15t/translations@3.2.2': {}
 
-  '@c15t/ui@3.2.0(typescript@7.1.2)':
+  '@c15t/ui@3.2.1(typescript@7.1.2)':
     dependencies:
-      '@c15t/core': 3.3.0(typescript@7.1.2)
+      '@c15t/core': 3.4.0(typescript@7.1.2)
       '@c15t/translations': 3.2.2
     transitivePeerDependencies:
       - typescript
