@@ -77,3 +77,21 @@ jobs:
           path: test-results/
           if-no-files-found: ignore
           retention-days: 7
+
+  # The deployments install with pnpm 9.15.9 (Railpack picks pnpm 9 from the lockfile, there is no packageManager
+  # field), the job above with pnpm 12: a lockfile, an override or a setting that pnpm 9 refuses would break the
+  # deployment with every other check green. Written by hand on purpose: Renovate must not move it to a newer pnpm.
+  production-install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+      - name: "Install as the Deployments Do"
+        run: npx --yes pnpm@9.15.9 install --frozen-lockfile
