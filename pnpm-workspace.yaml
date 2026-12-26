@@ -1,18 +1,14 @@
 # One package, no workspace: this file only holds pnpm settings.
-# "packages" must stay: pnpm 9, which builds the deployments, refuses the file without it.
-packages:
-  - .
+# The CI and the deployments install with the same pnpm, the one of "packageManager" in package.json.
 
-# pnpm 12 (the CI) stops on a dependency build script that is neither allowed nor refused.
-# These two are refused on purpose, as pnpm 10 already did: esbuild's only checks its binary,
+# pnpm stops on a dependency build script that is neither allowed nor refused.
+# These two are refused on purpose: esbuild's only checks its binary,
 # core-js's only prints a message.
 allowBuilds:
   core-js: false
   esbuild: false
 
 # Security: typography pins postcss-selector-parser 6.0.10. Remove once it asks for 6.1.6 or later.
-# Written in package.json ("pnpm.overrides") too, with the same value: pnpm 9, which builds the
-# deployments, only reads it there, and pnpm 12 only here. If they differ, the install fails.
 overrides:
   "@tailwindcss/typography>postcss-selector-parser": 6.1.6
   # Security: htmlparser2 10 (plain text of the e-mails, through html-to-text) asks for domutils 3, which has no fixed
