@@ -63,7 +63,7 @@ const SelectAnimated = ({
 
 	// Position dropdown when it opens (useLayoutEffect to avoid initial flicker)
 	useLayoutEffect(() => {
-		if (!isOpen) return
+		if (!mounted || !isOpen) return
 		if (!triggerRef.current || !dropdownRef.current) return
 
 		const triggerRect = triggerRef.current.getBoundingClientRect()
@@ -88,7 +88,7 @@ const SelectAnimated = ({
 		dropdown.style.top = `${fitsBelow ? below : Math.max(gap, triggerRect.top - gap - height)}px`
 
 		dropdown.style.zIndex = '9999'
-	}, [isOpen, contentClassName])
+	}, [mounted, isOpen, contentClassName])
 
 	const renderDropdown = () => {
 		if (!mounted) return null
