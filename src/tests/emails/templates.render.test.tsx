@@ -94,6 +94,10 @@ describe('e-mail templates', () => {
 			for (const text of shows) expect(html).toContain(text)
 			// Tailwind classes are inlined: a template that lost them would ship unstyled
 			expect(html).toMatch(/style="[^"]*(font-family|background-color)/)
+			// react-email 6 writes lang="en" on its own: a French e-mail would be read aloud as English
+			const languages = [...html.matchAll(/\slang="([^"]*)"/g)].map(match => match[1])
+			expect(languages.length).toBeGreaterThan(0)
+			expect(new Set(languages)).toEqual(new Set([locale]))
 		})
 
 		it('has a plain-text version', async () => {

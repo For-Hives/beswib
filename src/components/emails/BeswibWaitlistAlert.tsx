@@ -36,7 +36,7 @@ export const BeswibWaitlistAlert = ({
 	const formatPrice = (price: number) => `${price.toFixed(2)}€`
 
 	return (
-		<Html>
+		<Html lang={locale}>
 			<Head />
 			<Tailwind
 				config={{
@@ -62,7 +62,7 @@ export const BeswibWaitlistAlert = ({
 					},
 				}}
 			>
-				<Body className="bg-background font-sans">
+				<Body lang={locale} className="bg-background font-sans">
 					<Preview>{t.emails.waitlistAlert.subject.replace('{eventName}', eventName || '')}</Preview>
 					<Container className="mx-auto max-w-[600px] px-4 py-8">
 						{/* Header avec logo */}
