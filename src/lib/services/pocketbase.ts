@@ -18,6 +18,9 @@ pb.autoCancellation(false)
 // the server and holds the static admin token: a single 401 would leave all the following requests without it
 // until the next restart. Kept as before 0.29: the token stays.
 pb.autoClearAuthStore(false)
+// pocketbase 0.30 also replaces the token by itself before it expires. Kept as before: this one is static, and it is
+// changed by hand.
+pb.autoAuthRefresh(false)
 
 // For server-side operations, authenticate with admin token 👑
 if (POCKETBASE_TOKEN != null && POCKETBASE_TOKEN !== '') {
