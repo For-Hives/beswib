@@ -33,7 +33,7 @@ export const BeswibBibApproval = ({
 	const formatPrice = (price: number) => `${price.toFixed(2)}€`
 
 	return (
-		<Html>
+		<Html lang={locale}>
 			<Head />
 			<Tailwind
 				config={{
@@ -58,7 +58,7 @@ export const BeswibBibApproval = ({
 					},
 				}}
 			>
-				<Body className="bg-background font-sans">
+				<Body lang={locale} className="bg-background font-sans">
 					<Preview>{t.emails.bibApproval.subject}</Preview>
 					<Container className="mx-auto max-w-[600px] px-4 py-8">
 						{/* Header avec logo */}

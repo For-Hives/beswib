@@ -18,7 +18,7 @@ export const BeswibEmailVerification = ({
 	const t = getTranslations(locale, constantsLocales)
 
 	return (
-		<Html>
+		<Html lang={locale}>
 			<Head />
 			<Tailwind
 				config={{
@@ -41,7 +41,7 @@ export const BeswibEmailVerification = ({
 					},
 				}}
 			>
-				<Body className="bg-background font-sans">
+				<Body lang={locale} className="bg-background font-sans">
 					<Preview>{t.verifiedEmail.subject.replace('🔐 ', '')}</Preview>
 					<Container className="mx-auto max-w-[600px] px-4 py-8">
 						{/* Header avec logo */}

@@ -55,7 +55,7 @@ export const BeswibWelcomeEmail = ({ steps, locale = 'fr', firstName = 'Coureur'
 	]
 
 	return (
-		<Html>
+		<Html lang={locale}>
 			<Head />
 			<Tailwind
 				config={{
@@ -78,7 +78,7 @@ export const BeswibWelcomeEmail = ({ steps, locale = 'fr', firstName = 'Coureur'
 					},
 				}}
 			>
-				<Body className="bg-background font-sans">
+				<Body lang={locale} className="bg-background font-sans">
 					<Preview>{t.emails.welcome.preheader.replace('{firstName}', firstName)}</Preview>
 					<Container className="mx-auto max-w-[600px] px-4 py-8">
 						{/* Header avec logo */}
