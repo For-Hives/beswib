@@ -27,6 +27,26 @@ describe('PocketBase admin client', () => {
 		expect(pb.authStore.token).toBe('admin-token')
 	})
 
+	it('never schedules a refresh of the static token', async () => {
+		const encode = (value: object) => Buffer.from(JSON.stringify(value)).toString('base64url')
+		const exp = Math.floor(Date.now() / 1000) + 3600
+		const token = `${encode({ alg: 'HS256' })}.${encode({ exp, type: 'auth', collectionId: 'admins' })}.fake`
+		vi.useFakeTimers()
+		try {
+			vi.resetModules()
+			vi.stubEnv('POCKETBASE_TOKEN', token)
+			const { pb } = await import('@/lib/services/pocketbase')
+			expect(pb.authStore.isValid).toBe(true)
+			expect(vi.getTimerCount()).toBe(0)
+
+			// What the default of the SDK does, so that the check above cannot pass for nothing
+			new PocketBase('http://pocketbase.test').authStore.save(token, null)
+			expect(vi.getTimerCount()).toBe(1)
+		} finally {
+			vi.useRealTimers()
+		}
+	})
+
 	it('would lose it with the default of the SDK', async () => {
 		const client = new PocketBase('http://pocketbase.test')
 		client.authStore.save('admin-token', null)

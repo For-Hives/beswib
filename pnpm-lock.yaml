@@ -379,8 +379,8 @@ importers:
         specifier: 2.10.3
         version: 2.10.3(next@16.5.3(@opentelemetry/api@1.9.1)(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       pocketbase:
-        specifier: 0.29.0
-        version: 0.29.0
+        specifier: 0.30.0
+        version: 0.30.0
       punycode:
         specifier: 2.3.1
         version: 2.3.1
@@ -4199,8 +4199,8 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
-  pocketbase@0.29.0:
-    resolution: {integrity: sha512-GIEcwI9zTeK++TMV97nIjMbcLvzTzvbQQF32af5WikWQpELHQosI5Rb6+y1ikVL2ezl0X+Itd9ds1USpYvGYug==}
+  pocketbase@0.30.0:
+    resolution: {integrity: sha512-jmNY/uR2OnadUGJlI5ToTa6IB/vWuWV3PJTPl8xFcMI73zk79q1xmvYvOVrQqKjUNcwRm+gOxgL/HSixtm2uZw==}
 
   postal-mime@2.7.6:
     resolution: {integrity: sha512-UUlyE2KlxmvwMGq060onF/VWU3zD6dVW31FwokQ5v26jWd35fbs2MoTFzh+jXnPwAyV2MULMKXcBInGOl5TO6Q==}
@@ -8264,7 +8264,7 @@ snapshots:
     dependencies:
       playwright-core: 1.66.1
 
-  pocketbase@0.29.0: {}
+  pocketbase@0.30.0: {}
 
   postal-mime@2.7.6: {}
 
