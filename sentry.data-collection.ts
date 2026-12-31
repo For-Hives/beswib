@@ -58,6 +58,8 @@ export const dataCollection: ExhaustiveDataCollection = {
 	graphQL: { document: false, variables: false },
 	databaseQueryData: false,
 	queues: false,
+	// Name of the machine: on the server, the id of its container. It says nothing useful about an error
+	hostName: false,
 	// Local variables of a failing function hold whatever the request carried
 	stackFrameVariables: false,
 	// Lines of code the server reads from its own files around each frame of a stack trace (5 by default). Code,

@@ -26,6 +26,7 @@ describe('Sentry data collection policy', () => {
 		expect(dataCollection.graphQL).toEqual({ document: false, variables: false })
 		expect(dataCollection.databaseQueryData).toBe(false)
 		expect(dataCollection.queues).toBe(false)
+		expect(dataCollection.hostName).toBe(false)
 		expect(dataCollection.stackFrameVariables).toBe(false)
 		expect(dataCollection.frameContextLines).toBe(0)
 	})
