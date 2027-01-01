@@ -274,8 +274,8 @@ importers:
         specifier: 1.5.3
         version: 1.5.3(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@react-email/render':
-        specifier: 2.3.2
-        version: 2.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 2.3.3
+        version: 2.3.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@react-three/drei':
         specifier: 10.7.9
         version: 10.7.9(@react-three/fiber@9.8.2(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.188.0))(@types/react@19.3.4)(@types/three@0.188.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.188.0)
@@ -397,8 +397,8 @@ importers:
         specifier: 20.2.3
         version: 20.2.3(@types/react@19.3.4)(react@19.3.1)
       react-email:
-        specifier: 6.11.23
-        version: 6.11.23(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 6.11.24
+        version: 6.11.24(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react-hook-form:
         specifier: 7.94.0
         version: 7.94.0(@types/react@19.3.4)(react@19.3.1)
@@ -410,7 +410,7 @@ importers:
         version: 3.1.0(react@19.3.1)
       resend:
         specifier: 6.51.3
-        version: 6.51.3(@react-email/render@2.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
+        version: 6.51.3(@react-email/render@2.3.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
       sharp:
         specifier: 0.35.6
         version: 0.35.6(@types/node@26.6.12)
@@ -556,10 +556,6 @@ packages:
 
   '@babel/template@7.29.17':
     resolution: {integrity: sha512-D4nOLKOzIBwn7/Z78h3UPEwzFObmPVTukBJ9+63BijgMVeLj6mQ77FJb6YCZ4QBo6VjAk/yj4QnpKusTcBy6vA==}
-    engines: {node: '>=6.9.0'}
-
-  '@babel/traverse@7.29.0':
-    resolution: {integrity: sha512-4HPiQr0X7+waHfyXPZpWPfWL/J7dcN1mx9gL6WdQVMbPnF3+ZhSMs8tCxN7oHddJE9fhNE7+lxdnlyemKfJRuA==}
     engines: {node: '>=6.9.0'}
 
   '@babel/traverse@7.29.20':
@@ -2066,8 +2062,8 @@ packages:
       react: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1
       react-dom: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1
 
-  '@react-email/render@2.3.2':
-    resolution: {integrity: sha512-HL2/Ghh3CnCmJrwHldHAikHJpLKEKBcyaTLDxiDgGgawFuPjnvmgSZBnM0kB1BhOgSuVlTsnB5NLYoEC9jw6dA==}
+  '@react-email/render@2.3.3':
+    resolution: {integrity: sha512-L39LkCAc51NfE1JV5mPNJUUwRQS56Gaxwafv/TlpFrCNpd7Fi39OOJH9GxwKlDaThaYme91F1RdRdqlij8RBfg==}
     engines: {node: '>=20.19.0'}
     peerDependencies:
       react: ^18.0 || ^19.0 || ^19.0.0-rc
@@ -4237,8 +4233,8 @@ packages:
       '@types/react':
         optional: true
 
-  react-email@6.11.23:
-    resolution: {integrity: sha512-gFHc3FDxXlOzLeF2r4sjIoWDEgd6cSIdOu2F2LByNcRhzySiXBJlKkB4P0y07krXkbj/wdRVcZsJ5Np4Kk4gSQ==}
+  react-email@6.11.24:
+    resolution: {integrity: sha512-3QNtI0JP1jB4oAULUe/qcmOOoVzQCMcXuI3lYKmrD37owZOY9ZCbBfCTN67wRv/5WhLD7xlcUnBK0faYKZS4dQ==}
     engines: {node: '>=20.19.0'}
     hasBin: true
     peerDependencies:
@@ -4976,18 +4972,6 @@ snapshots:
       '@babel/code-frame': 7.29.20
       '@babel/parser': 7.29.21
       '@babel/types': 7.29.20
-
-  '@babel/traverse@7.29.0':
-    dependencies:
-      '@babel/code-frame': 7.29.20
-      '@babel/generator': 7.29.21
-      '@babel/helper-globals': 7.29.17
-      '@babel/parser': 7.29.2
-      '@babel/template': 7.29.17
-      '@babel/types': 7.29.20
-      debug: 4.4.3
-    transitivePeerDependencies:
-      - supports-color
 
   '@babel/traverse@7.29.20':
     dependencies:
@@ -6301,7 +6285,7 @@ snapshots:
     transitivePeerDependencies:
       - '@types/react'
 
-  '@react-email/render@2.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@react-email/render@2.3.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       entities: 4.5.0
       html-to-text: 10.0.1
@@ -8279,11 +8263,10 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.3.4
 
-  react-email@6.11.23(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  react-email@6.11.24(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
       '@babel/parser': 7.29.2
-      '@babel/traverse': 7.29.0
-      '@react-email/render': 2.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@react-email/render': 2.3.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       chokidar: 5.0.0
       commander: 13.1.0
       conf: 15.1.0
@@ -8376,12 +8359,12 @@ snapshots:
 
   require-from-string@2.0.2: {}
 
-  resend@6.51.3(@react-email/render@2.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)):
+  resend@6.51.3(@react-email/render@2.3.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)):
     dependencies:
       postal-mime: 2.7.6
       standardwebhooks: 1.1.1
     optionalDependencies:
-      '@react-email/render': 2.3.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@react-email/render': 2.3.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
 
   resolve-from@4.0.0: {}
 
