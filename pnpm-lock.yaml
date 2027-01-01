@@ -214,8 +214,8 @@ importers:
         specifier: 2.2.0
         version: 2.2.0(react@19.3.1)
       '@hookform/resolvers':
-        specifier: 7.1.1
-        version: 7.1.1(@standard-schema/spec@1.1.0)(ajv-formats@3.0.1(ajv@8.21.0))(ajv@8.21.0)(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(valibot@1.6.0(typescript@7.1.2))(zod@4.6.7)
+        specifier: 7.1.2
+        version: 7.1.2(@standard-schema/spec@1.1.0)(ajv-formats@3.0.1(ajv@8.21.0))(ajv@8.21.0)(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(valibot@1.6.0(typescript@7.1.2))(zod@4.6.7)
       '@next/third-parties':
         specifier: 16.5.3
         version: 16.5.3(next@16.5.3(@opentelemetry/api@1.10.0)(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
@@ -1005,8 +1005,8 @@ packages:
     peerDependencies:
       react: '>= 16 || ^19.0.0-rc'
 
-  '@hookform/resolvers@7.1.1':
-    resolution: {integrity: sha512-87im8Z4jhHDbqQcCfaoNpukr0lYGZRxpNdjgN64Q/yZ0Gp1pVXX5FqMzziHA7rAVwYSyDKIgK64OTbQbdfGRiQ==}
+  '@hookform/resolvers@7.1.2':
+    resolution: {integrity: sha512-pfC4Dw+QsoHtRBXTKdQaRvs3kpy76L3mgRaLnKekYr9DQREtQx4zrVoZHnBb44+ZZWe5CMFqpqQ5t+SBa7KXgQ==}
     peerDependencies:
       '@standard-schema/spec': ^1.0.0
       '@vinejs/vine': ^2.0.0 || ^3.0.0 || ^4.0.0
@@ -5406,7 +5406,7 @@ snapshots:
     dependencies:
       react: 19.3.1
 
-  '@hookform/resolvers@7.1.1(@standard-schema/spec@1.1.0)(ajv-formats@3.0.1(ajv@8.21.0))(ajv@8.21.0)(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(valibot@1.6.0(typescript@7.1.2))(zod@4.6.7)':
+  '@hookform/resolvers@7.1.2(@standard-schema/spec@1.1.0)(ajv-formats@3.0.1(ajv@8.21.0))(ajv@8.21.0)(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(valibot@1.6.0(typescript@7.1.2))(zod@4.6.7)':
     dependencies:
       '@standard-schema/utils': 0.3.0
       react-hook-form: 7.94.0(@types/react@19.3.4)(react@19.3.1)
