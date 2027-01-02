@@ -394,8 +394,8 @@ importers:
         specifier: 19.3.1
         version: 19.3.1(react@19.3.1)
       react-dropzone:
-        specifier: 20.2.3
-        version: 20.2.3(@types/react@19.3.4)(react@19.3.1)
+        specifier: 20.2.9
+        version: 20.2.9(@types/react@19.3.4)(react@19.3.1)
       react-email:
         specifier: 6.11.24
         version: 6.11.24(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -4223,8 +4223,8 @@ packages:
     peerDependencies:
       react: ^19.3.1
 
-  react-dropzone@20.2.3:
-    resolution: {integrity: sha512-FjjKccxEb43zRIgfjeYS7EAhz2FzRXZmql4ypBTSqb3uxW30QaCYCCtjAyYNbRBxCHBtf7lGeoBaunKC7pV+0g==}
+  react-dropzone@20.2.9:
+    resolution: {integrity: sha512-XW0gP9UjsyDqcAHKl9TVDexOWr8HHyvpf5jzXR+XMhEgJlAD2DviI7hzIYU4g/p1TiIv66yNFHzKSm7v2c36PQ==}
     engines: {node: '>= 22'}
     peerDependencies:
       '@types/react': '*'
@@ -8255,7 +8255,7 @@ snapshots:
       react: 19.3.1
       scheduler: 0.28.0
 
-  react-dropzone@20.2.3(@types/react@19.3.4)(react@19.3.1):
+  react-dropzone@20.2.9(@types/react@19.3.4)(react@19.3.1):
     dependencies:
       attr-accept: 4.0.1
       file-selector: 5.0.3
