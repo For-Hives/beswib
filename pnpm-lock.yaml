@@ -215,7 +215,7 @@ importers:
         version: 2.2.0(react@19.3.1)
       '@hookform/resolvers':
         specifier: 7.1.2
-        version: 7.1.2(@standard-schema/spec@1.1.0)(ajv-formats@3.0.1(ajv@8.21.0))(ajv@8.21.0)(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(valibot@1.6.0(typescript@7.1.2))(zod@4.6.7)
+        version: 7.1.2(@standard-schema/spec@1.1.0)(ajv-formats@3.0.1(ajv@8.21.0))(ajv@8.21.0)(react-hook-form@7.95.0(@types/react@19.3.4)(react@19.3.1))(valibot@1.6.0(typescript@7.1.2))(zod@4.6.7)
       '@next/third-parties':
         specifier: 16.5.3
         version: 16.5.3(next@16.5.3(@opentelemetry/api@1.10.0)(@playwright/test@1.66.1)(@types/node@26.6.12)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
@@ -400,8 +400,8 @@ importers:
         specifier: 6.11.24
         version: 6.11.24(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react-hook-form:
-        specifier: 7.94.0
-        version: 7.94.0(@types/react@19.3.4)(react@19.3.1)
+        specifier: 7.95.0
+        version: 7.95.0(@types/react@19.3.4)(react@19.3.1)
       react-international-phone:
         specifier: 4.8.0
         version: 4.8.0(react@19.3.1)
@@ -4241,8 +4241,8 @@ packages:
       react: ^18.0 || ^19.0 || ^19.0.0-rc
       react-dom: ^18.0 || ^19.0 || ^19.0.0-rc
 
-  react-hook-form@7.94.0:
-    resolution: {integrity: sha512-ebG11u+E3Lu652Gvm5aoX6UjUnbXttjXfdUWMPYnrw8qzEnYHvicgruSyX0ITOxhKABm6Mzaswbe568ZUzDvEA==}
+  react-hook-form@7.95.0:
+    resolution: {integrity: sha512-IAEz5JKqMNIyQqKdfLA2JyFaexohidRfV20u2V0alO8UJ54j1KecIoe6BhAeyoVcbk2aWW9E65gktkerRmDeXg==}
     engines: {node: '>=18.0.0'}
     peerDependencies:
       '@types/react': '*'
@@ -5390,10 +5390,10 @@ snapshots:
     dependencies:
       react: 19.3.1
 
-  '@hookform/resolvers@7.1.2(@standard-schema/spec@1.1.0)(ajv-formats@3.0.1(ajv@8.21.0))(ajv@8.21.0)(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(valibot@1.6.0(typescript@7.1.2))(zod@4.6.7)':
+  '@hookform/resolvers@7.1.2(@standard-schema/spec@1.1.0)(ajv-formats@3.0.1(ajv@8.21.0))(ajv@8.21.0)(react-hook-form@7.95.0(@types/react@19.3.4)(react@19.3.1))(valibot@1.6.0(typescript@7.1.2))(zod@4.6.7)':
     dependencies:
       '@standard-schema/utils': 0.3.0
-      react-hook-form: 7.94.0(@types/react@19.3.4)(react@19.3.1)
+      react-hook-form: 7.95.0(@types/react@19.3.4)(react@19.3.1)
     optionalDependencies:
       '@standard-schema/spec': 1.1.0
       ajv: 8.21.0
@@ -8290,7 +8290,7 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1):
+  react-hook-form@7.95.0(@types/react@19.3.4)(react@19.3.1):
     dependencies:
       react: 19.3.1
     optionalDependencies:
